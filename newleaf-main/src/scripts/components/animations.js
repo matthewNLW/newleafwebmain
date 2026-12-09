@@ -70,7 +70,7 @@ export const initContactForm = () => {
     }
 
     const offerPrompts = {
-        'free-report': "I'd like to request a Free 3-Point Website Check. Here is what I'm hoping to improve: ",
+        'free-report': "I'd like to request a Free 3 Point Website Check. Here is what I'm hoping to improve: ",
         'report-card': "I have a question about the $99 Website & Local Search Report Card: ",
         'starter-build': "I'm interested in the Starter Launch Site ($500/mo for 3 months). Here's a bit about my business: ",
         'growth-build': "I'm interested in the Growth Core Build ($750/mo for 6 months). Here's what we're looking to accomplish: ",
@@ -81,7 +81,7 @@ export const initContactForm = () => {
         messageInput.value = offerPrompts[offer];
     }
 
-    // Make Current Website URL required whenever Free 3-Point Check is selected
+    // Make Current Website URL required whenever Free 3 Point Check is selected
     const topicRadios = form.querySelectorAll('input[name="topic"]');
     const syncUrlRequirement = () => {
         if (!websiteInput) return;

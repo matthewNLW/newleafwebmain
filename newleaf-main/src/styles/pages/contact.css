@@ -1,154 +1,292 @@
 /* 
-   Contact Page - High-Authority Editorial Layout
-   Discipline: Balanced, Informative, Conversion-Focused
+   Contact Page Styles - New Leaf
+   Focus: Studio Photographic Hero, Interactive Topic Selector Form & Stacked Direct Sidebar
 */
 
-/* 1. Hero Section */
-.nl-contact-hero-cyber {
+/* 1. Scoped Contact Hero */
+.nl-contact-intro {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.64)), url('/assets/img/hero_contact.webp');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-light);
+}
+
+.nl-contact-intro h1,
+.nl-contact-intro .nl-intro-text {
+    color: var(--color-text-light);
+}
+
+/* 2. Contact Section & 2-Column Top-Aligned Grid */
+.nl-contact-section {
+    padding: var(--space-3xl) 0;
     background-color: var(--color-bg-main);
-    padding: var(--space-4xl) 0 var(--space-xl);
-    position: relative;
-    overflow: hidden;
 }
 
-.nl-hero-content-cyber {
-    max-width: 800px;
-}
-
-.nl-contact-hero-cyber h1 {
-    font-size: clamp(3rem, 8vw, 5rem);
-    color: var(--color-text-main);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin: var(--space-sm) 0 var(--space-md);
-}
-
-.nl-contact-hero-cyber .nl-intro-text {
-    font-size: var(--fs-xl);
-    color: var(--color-text-muted);
-    max-width: 55ch;
-    line-height: 1.5;
-}
-
-/* 2. Editorial Layout (Two Columns) */
-.nl-contact-main-cyber {
-    background-color: var(--color-bg-main);
-    padding-bottom: var(--space-4xl);
-}
-
-.nl-contact-editorial-layout {
+.nl-contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4xl);
-    align-items: center; /* Center action col vertically with content */
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+    align-items: start;
 }
 
-/* Column 1: Value/Authority */
-.nl-contact-value-col {
-    padding-right: var(--space-xl);
+/* 3. Left Column: Architectural Form Card */
+.nl-contact-form-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3.2vw, 2.5rem);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.04);
 }
 
-.nl-editorial-title {
-    font-size: var(--fs-3xl);
-    line-height: 1.1;
-    margin: var(--space-sm) 0 var(--space-2xl);
+.nl-contact-card-head {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.65rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-contact-card-head h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+    line-height: 1.18;
     color: var(--color-text-main);
+    margin-bottom: 0.5rem;
 }
 
-.nl-value-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.nl-contact-card-head p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* Form Layout & Controls */
+.nl-contact-form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: 1.35rem;
 }
 
-.nl-value-item {
+.nl-form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.nl-form-group {
     display: flex;
-    gap: var(--space-lg);
+    flex-direction: column;
+    gap: 0.45rem;
 }
 
-.nl-value-icon {
-    font-family: var(--font-heading);
-    font-size: var(--fs-3xl);
-    color: var(--color-primary);
-    opacity: 0.2;
-    line-height: 1;
-    flex-shrink: 0;
-    width: 60px;
-}
-
-.nl-value-content h3 {
-    font-size: var(--fs-lg);
-    margin-bottom: var(--space-xs);
+.nl-form-label {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
     color: var(--color-text-main);
+    line-height: 1.3;
 }
 
-.nl-value-content p {
+.nl-form-optional {
+    font-weight: 400;
     color: var(--color-text-muted);
-    line-height: 1.6;
-    font-size: var(--fs-base);
 }
 
-/* 3. Local Booking Card (Human-Centric) */
-.nl-local-booking-card {
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: var(--space-2xl);
-    box-shadow: var(--shadow-md);
+.nl-form-optional.is-required {
+    font-weight: 600;
+    color: var(--color-primary-dark);
 }
 
-.nl-location-tag {
-    display: inline-block;
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-primary);
-    font-weight: 700;
-    margin-bottom: var(--space-sm);
-}
-
-.nl-card-title {
-    font-size: var(--fs-2xl);
+.nl-form-input {
+    width: 100%;
+    padding: 0.82rem 1rem;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.16);
+    border-radius: 4px;
     color: var(--color-text-main);
-    margin-bottom: var(--space-sm);
+    font-family: inherit;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nl-form-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.65;
+}
+
+.nl-form-input:focus {
+    outline: none;
+    background-color: var(--color-bg-alt);
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 3px rgba(36, 194, 94, 0.14);
+}
+
+.nl-form-textarea {
+    resize: vertical;
+    min-height: 128px;
+}
+
+/* Interactive Topic Radio Tiles */
+.nl-topic-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.nl-topic-fieldset legend {
+    margin-bottom: 0.55rem;
+    padding: 0;
+}
+
+.nl-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.nl-topic-option {
+    position: relative;
+    cursor: pointer;
+    display: block;
+}
+
+.nl-topic-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.nl-topic-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    height: 100%;
+    padding: 0.85rem 0.85rem 0.85rem 2.05rem;
+    position: relative;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.14);
+    border-radius: 4px;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Custom Geometric Radio Indicator */
+.nl-topic-box::before {
+    content: "";
+    position: absolute;
+    left: 0.72rem;
+    top: 1rem;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(31, 35, 40, 0.32);
+    background-color: var(--color-bg-alt);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nl-topic-option:hover .nl-topic-box {
+    border-color: rgba(31, 35, 40, 0.32);
+}
+
+.nl-topic-option input[type="radio"]:focus-visible + .nl-topic-box {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.nl-topic-option input[type="radio"]:checked + .nl-topic-box {
+    background-color: var(--color-bg-alt);
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 4px 14px rgba(26, 142, 69, 0.08);
+}
+
+.nl-topic-option input[type="radio"]:checked + .nl-topic-box::before {
+    border-color: var(--color-primary-dark);
+    background-color: var(--color-primary-dark);
+    box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+.nl-topic-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    line-height: 1.25;
+}
+
+.nl-topic-sub {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.35;
+}
+
+.nl-btn--full {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+.nl-contact-submit {
+    margin-top: 0.25rem;
+    height: 48px;
+}
+
+/* 4. Right Column: Stacked Sidebar */
+.nl-contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.nl-booking-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.13);
+    border-top: 3px solid var(--color-primary);
+    border-radius: 6px;
+    padding: clamp(1.75rem, 2.8vw, 2.15rem);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.045);
+}
+
+.nl-booking-card h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.1vw, 1.78rem);
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0.6rem;
 }
 
 .nl-card-note {
-    font-size: var(--fs-base);
+    font-size: 0.96rem;
     color: var(--color-text-muted);
-    line-height: 1.6;
-    margin-bottom: var(--space-xl);
+    line-height: 1.62;
+    margin-bottom: 1.35rem;
 }
 
-/* Meta Info (Duration/Format) */
 .nl-booking-meta {
-    display: flex;
-    gap: var(--space-xl);
-    padding: var(--space-md) 0;
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: var(--space-xl);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid rgba(31, 35, 40, 0.1);
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+    margin-bottom: 1.35rem;
 }
 
 .nl-meta-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.2rem;
 }
 
 .nl-meta-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: 0.76rem;
     color: var(--color-text-muted);
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .nl-meta-value {
-    font-size: var(--fs-sm);
+    font-size: 0.94rem;
     color: var(--color-text-main);
     font-weight: 600;
 }
@@ -156,126 +294,114 @@
 .nl-booking-btn-area {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: 0.7rem;
+}
+
+.nl-booking-btn-area .nl-btn {
+    height: 46px;
 }
 
 .nl-simple-note {
-    font-size: var(--fs-xs);
+    font-size: 0.82rem;
     color: var(--color-text-muted);
-    font-style: italic;
     text-align: center;
+    line-height: 1.45;
+    margin-bottom: 0;
 }
 
-/* 3. FAQ Section (Light) */
-.nl-faq-cyber {
+/* Direct Studio Line Card */
+.nl-direct-card {
     background-color: var(--color-bg-alt);
-    padding: var(--space-4xl) 0;
-    border-top: 1px solid var(--color-border);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.65rem, 2.6vw, 2rem);
 }
 
-.nl-faq-title-cyber {
+.nl-direct-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.22;
     color: var(--color-text-main);
-    font-size: var(--fs-3xl);
+    margin-bottom: 1.1rem;
 }
 
-.nl-faq-grid-cyber {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.nl-faq-item-cyber {
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-lg) 0;
-}
-
-.nl-faq-question-cyber {
+.nl-direct-list {
     list-style: none;
-    cursor: pointer;
-    font-size: var(--fs-xl);
-    color: var(--color-text-main);
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nl-faq-question-cyber::after {
-    content: '+';
-    color: var(--color-primary);
-    font-size: 1.5rem;
-}
-
-.nl-faq-answer-cyber {
-    padding-top: var(--space-md);
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    max-width: 65ch;
-}
-
-/* Contact Form Styles */
-.nl-contact-form {
+    padding: 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-lg);
+    gap: 1rem;
 }
 
-.nl-form-group {
+.nl-direct-list li {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    align-items: flex-start;
+    gap: 0.85rem;
 }
 
-.nl-form-label {
-    font-size: var(--fs-xs);
+.nl-direct-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+    margin-top: 0.22rem;
+}
+
+.nl-direct-link {
+    display: block;
+    font-size: 0.96rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--color-text-main);
+    line-height: 1.35;
 }
 
-.nl-form-input {
-    width: 100%;
-    padding: var(--space-md);
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    color: var(--color-text-main);
-    font-family: inherit;
-    font-size: var(--fs-base);
-    transition: border-color 0.3s ease;
+.nl-direct-link:hover {
+    color: var(--color-primary-dark);
 }
 
-.nl-form-input::placeholder {
+.nl-direct-sub {
+    display: block;
+    font-size: 0.83rem;
     color: var(--color-text-muted);
-    opacity: 0.5;
+    line-height: 1.45;
+    margin-top: 0.15rem;
 }
 
-.nl-form-input:focus {
-    outline: none;
-    border-color: var(--color-primary);
+.nl-direct-sub--accent {
+    color: var(--color-primary-dark);
+    font-weight: 500;
 }
 
-.nl-form-textarea {
-    resize: vertical;
-    min-height: 120px;
+.nl-direct-report-callout {
+    margin-top: 1.35rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.1);
 }
 
-/* Responsive Adjustments */
-@media (max-width: 1024px) {
-    .nl-contact-editorial-layout {
+.nl-direct-report-callout p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin-bottom: 0.55rem;
+}
+
+/* 5. Responsive Breakpoints */
+@media (max-width: 980px) {
+    .nl-contact-grid {
         grid-template-columns: 1fr;
-        gap: var(--space-3xl);
-    }
-    .nl-contact-value-col {
-        padding-right: 0;
+        gap: 1.75rem;
     }
 }
 
-@media (max-width: 768px) {
-    .nl-contact-hero-cyber h1 {
-        font-size: 2.5rem;
+@media (max-width: 720px) {
+    .nl-topic-grid {
+        grid-template-columns: 1fr;
     }
-    .nl-editorial-title {
-        font-size: var(--fs-2xl);
+}
+
+@media (max-width: 600px) {
+    .nl-form-row-2 {
+        grid-template-columns: 1fr;
     }
 }

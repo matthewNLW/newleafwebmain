@@ -1,0 +1,354 @@
+/* 
+   Home Page Styles - New Leaf
+   Focus: Hero + Client Logo Strip, Flagship Browser Work Showcase, Monthly Pricing Snapshot & 1-4 Process
+*/
+
+/* 1. Hero Flush Override */
+.nl-home-hero {
+    margin-bottom: 0;
+}
+
+/* 2. Shared Home Section Headers */
+.nl-home-section-head {
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.nl-home-section-head--split {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nl-home-section-copy {
+    max-width: 640px;
+}
+
+.nl-home-section-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.65rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 0.7rem;
+}
+
+.nl-home-section-copy p {
+    font-size: 1.06rem;
+    line-height: 1.66;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 4. Featured Client Work (2 Flagship Browser Cards) */
+.nl-home-work-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-home-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.85rem;
+    align-items: stretch;
+}
+
+.nl-home-work-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-home-work-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 20px 48px rgba(31, 35, 40, 0.07);
+}
+
+.nl-home-browser {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-home-shot-wrap {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.nl-home-shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 420ms var(--ease-out-soft);
+}
+
+.nl-home-work-card:hover .nl-home-shot {
+    transform: scale(1.02);
+}
+
+.nl-home-work-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: clamp(1.65rem, 2.6vw, 2.1rem);
+}
+
+.nl-home-work-top h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.1vw, 1.8rem);
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0.35rem;
+}
+
+.nl-home-work-meta {
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.nl-home-work-desc {
+    font-size: 0.99rem;
+    line-height: 1.66;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-home-work-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-home-ext-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.nl-home-ext-link:hover {
+    color: var(--color-primary-dark);
+}
+
+/* 5. Monthly-First Pricing Snapshot + Diagnostic Callout */
+.nl-home-pricing-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nl-home-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.nl-home-plan-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 2rem 1.85rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-home-plan-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.05);
+}
+
+.nl-home-plan-card--featured {
+    background-color: var(--color-bg-alt);
+    border-top: 3px solid var(--color-primary);
+}
+
+.nl-home-plan-top h3 {
+    font-family: var(--font-heading);
+    font-size: 1.42rem;
+    line-height: 1.22;
+    color: var(--color-text-main);
+    margin-bottom: 0.85rem;
+}
+
+.nl-home-plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-home-price-num {
+    font-family: var(--font-heading);
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-main);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.nl-home-price-num small {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.nl-home-price-term {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.nl-home-plan-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 1.2rem;
+}
+
+.nl-home-plan-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+/* Diagnostic Starting-Point Bar under Plans */
+.nl-home-diagnostic-card {
+    margin-top: 1.75rem;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.13);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 6px;
+    padding: clamp(1.65rem, 2.8vw, 2.15rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nl-home-diagnostic-copy {
+    max-width: 60ch;
+}
+
+.nl-home-diagnostic-copy h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.38rem, 2vw, 1.65rem);
+    line-height: 1.24;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+}
+
+.nl-home-diagnostic-copy p {
+    font-size: 0.97rem;
+    line-height: 1.64;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-home-diagnostic-copy p strong {
+    color: var(--color-text-main);
+}
+
+/* 6. Compact 1-4 Kickoff-to-Launch Process Strip */
+.nl-home-process-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-home-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+}
+
+.nl-home-step-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 1.75rem 1.5rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-home-step-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 14px 36px rgba(31, 35, 40, 0.05);
+}
+
+.nl-home-step-num {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2.65rem;
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--color-primary-dark);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    margin-bottom: 0.75rem;
+}
+
+.nl-home-step-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.26rem;
+    line-height: 1.24;
+    color: var(--color-text-main);
+    margin-bottom: 0.65rem;
+}
+
+.nl-home-step-card p {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 7. Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .nl-home-plans-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+    }
+
+    .nl-home-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .nl-home-work-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .nl-home-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}

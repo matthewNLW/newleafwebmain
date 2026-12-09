@@ -258,15 +258,35 @@ p:last-child {
 
 .nl-footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.5fr 0.9fr 0.75fr 1.2fr;
     gap: var(--space-xl);
     margin-bottom: var(--space-3xl);
+}
+
+.nl-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.nl-footer-mark {
+    height: 26px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
 }
 
 .nl-footer-col {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: 0.85rem;
+}
+
+.nl-footer-meta {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-top: 0.15rem;
 }
 
 .nl-footer-col h4 {
@@ -714,8 +734,8 @@ p:last-child {
 
 .nl-footer-cta-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: var(--space-2xl);
+    grid-template-columns: 1.25fr auto;
+    gap: var(--space-xl);
     align-items: center;
 }
 
@@ -736,8 +756,16 @@ p:last-child {
 
 .nl-footer-cta-actions {
     display: flex;
-    gap: var(--space-md);
+    gap: var(--space-sm);
     justify-content: flex-end;
+    align-items: center;
+}
+
+.nl-footer-cta .nl-btn {
+    padding: 0.85rem 1.85rem;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    text-align: center;
 }
 
 .nl-footer-cta .nl-btn--primary {
@@ -750,14 +778,15 @@ p:last-child {
 }
 
 .nl-footer-cta .nl-btn--secondary {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    color: var(--color-text-main);
+    border-color: rgba(31, 35, 40, 0.28);
     background-color: transparent;
 }
 
 .nl-footer-cta .nl-btn--secondary:hover {
-    background-color: var(--color-secondary);
-    color: var(--color-primary);
+    background-color: var(--color-text-main);
+    border-color: var(--color-text-main);
+    color: var(--color-text-light);
 }
 
 /* Responsive */
@@ -824,7 +853,7 @@ p:last-child {
     display: flex;
     align-items: center;
     position: relative;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../assets/img/hero_home.webp');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/assets/img/hero_home.webp');
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--color-border);
@@ -1321,15 +1350,372 @@ p:last-child {
 
 /* --- COMBINED PAGE STYLES --- */
 
+/* --- PAGE STYLE: home.css --- */
+/* 
+   Home Page Styles - New Leaf
+   Focus: Hero + Client Logo Strip, Flagship Browser Work Showcase, Monthly Pricing Snapshot & 1-4 Process
+*/
+
+/* 1. Hero Flush Override */
+.nl-home-hero {
+    margin-bottom: 0;
+}
+
+/* 2. Shared Home Section Headers */
+.nl-home-section-head {
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.nl-home-section-head--split {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nl-home-section-copy {
+    max-width: 640px;
+}
+
+.nl-home-section-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.65rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 0.7rem;
+}
+
+.nl-home-section-copy p {
+    font-size: 1.06rem;
+    line-height: 1.66;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 4. Featured Client Work (2 Flagship Browser Cards) */
+.nl-home-work-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-home-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.85rem;
+    align-items: stretch;
+}
+
+.nl-home-work-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-home-work-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 20px 48px rgba(31, 35, 40, 0.07);
+}
+
+.nl-home-browser {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-home-shot-wrap {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.nl-home-shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 420ms var(--ease-out-soft);
+}
+
+.nl-home-work-card:hover .nl-home-shot {
+    transform: scale(1.02);
+}
+
+.nl-home-work-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: clamp(1.65rem, 2.6vw, 2.1rem);
+}
+
+.nl-home-work-top h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.1vw, 1.8rem);
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0.35rem;
+}
+
+.nl-home-work-meta {
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.nl-home-work-desc {
+    font-size: 0.99rem;
+    line-height: 1.66;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-home-work-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-home-ext-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.nl-home-ext-link:hover {
+    color: var(--color-primary-dark);
+}
+
+/* 5. Monthly-First Pricing Snapshot + Diagnostic Callout */
+.nl-home-pricing-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nl-home-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.nl-home-plan-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 2rem 1.85rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-home-plan-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.05);
+}
+
+.nl-home-plan-card--featured {
+    background-color: var(--color-bg-alt);
+    border-top: 3px solid var(--color-primary);
+}
+
+.nl-home-plan-top h3 {
+    font-family: var(--font-heading);
+    font-size: 1.42rem;
+    line-height: 1.22;
+    color: var(--color-text-main);
+    margin-bottom: 0.85rem;
+}
+
+.nl-home-plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-home-price-num {
+    font-family: var(--font-heading);
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-main);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.nl-home-price-num small {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.nl-home-price-term {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.nl-home-plan-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 1.2rem;
+}
+
+.nl-home-plan-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+/* Diagnostic Starting-Point Bar under Plans */
+.nl-home-diagnostic-card {
+    margin-top: 1.75rem;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.13);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 6px;
+    padding: clamp(1.65rem, 2.8vw, 2.15rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nl-home-diagnostic-copy {
+    max-width: 60ch;
+}
+
+.nl-home-diagnostic-copy h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.38rem, 2vw, 1.65rem);
+    line-height: 1.24;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+}
+
+.nl-home-diagnostic-copy p {
+    font-size: 0.97rem;
+    line-height: 1.64;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-home-diagnostic-copy p strong {
+    color: var(--color-text-main);
+}
+
+/* 6. Compact 1-4 Kickoff-to-Launch Process Strip */
+.nl-home-process-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-home-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+}
+
+.nl-home-step-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 1.75rem 1.5rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-home-step-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 14px 36px rgba(31, 35, 40, 0.05);
+}
+
+.nl-home-step-num {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2.65rem;
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--color-primary-dark);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    margin-bottom: 0.75rem;
+}
+
+.nl-home-step-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.26rem;
+    line-height: 1.24;
+    color: var(--color-text-main);
+    margin-bottom: 0.65rem;
+}
+
+.nl-home-step-card p {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 7. Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .nl-home-plans-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+    }
+
+    .nl-home-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .nl-home-work-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .nl-home-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 /* --- PAGE STYLE: about.css --- */
 /* 
    About Page Styles - New Leaf
-   Focus: Narrative flow, Value propositions, and Regional identity
+   Focus: Left-Aligned Founder Narrative, Agency Contrast Ledger & Pawleys Island Roots
 */
 
-/* 1. Page Intro */
+/* 1. Shared Page Intro (also used by legal/local pages) */
 .nl-page-intro {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../assets/img/hero_about.webp');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)), url('/assets/img/hero_about.webp');
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--color-border);
@@ -1342,323 +1728,535 @@ p:last-child {
     color: var(--color-text-light);
 }
 
-/* 2. Story Section (Redesign - Text Only) */
-.nl-story-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
+/* 2. Section 1: Founder Story & Client Workshop Photo Split */
+.nl-about-story-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
 }
 
-.nl-story-header {
-    margin-bottom: var(--space-xl);
-}
-
-.nl-story-header h2 {
-    font-size: var(--fs-4xl); /* Large, impactful heading */
-    margin: 0;
-    line-height: 1;
-}
-
-.nl-story-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    font-family: var(--font-body); 
-    /* Slightly increased font size could work here, but base is fine for long form */
-}
-
-.nl-story-content p {
-    font-size: var(--fs-lg); /* Slightly larger for narrative */
-    line-height: 1.6;
-    color: var(--color-text-muted);
-}
-
-.nl-story-content strong {
-    color: var(--color-text-main);
-    font-weight: 600;
-}
-
-/* 3. Values Grid */
-.nl-values-grid {
+.nl-about-story-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-2xl) var(--space-xl);
-    margin-top: var(--space-xl);
-}
-
-.nl-value-item {
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--space-md);
-    position: relative;
-    transition: transform var(--transition-standard);
-}
-
-.nl-value-label {
-    display: flex;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
     align-items: center;
-    gap: var(--space-xs);
+}
+
+.nl-about-story-copy h2,
+.nl-about-roots-copy h2 {
     font-family: var(--font-heading);
-    font-size: var(--fs-xl);
-    font-weight: 700;
-    margin-bottom: var(--space-xs);
-    color: var(--color-primary);
-    transition: transform var(--transition-fast);
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 1.2rem;
 }
 
-.nl-value-item::before {
-    content: "";
-    position: absolute;
-    left: -12px;
-    top: calc(var(--space-md) + 12px);
-    width: 6px;
-    height: 6px;
-    background-color: var(--color-primary);
-    border-radius: 50%;
-    opacity: 0;
-    transform: scale(0);
-    transition: opacity var(--transition-fast), transform var(--transition-fast);
+.nl-about-lead {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--color-text-main);
+    margin-bottom: 1.15rem;
 }
 
-.nl-value-item:hover::before,
-.nl-value-item:focus-within::before {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.nl-value-item:hover .nl-value-label,
-.nl-value-item:focus-within .nl-value-label {
-    transform: translateX(4px);
-}
-
-.nl-value-item p {
+.nl-about-story-copy p:not(.nl-about-lead),
+.nl-about-roots-copy p {
+    font-size: 1.02rem;
+    line-height: 1.7;
     color: var(--color-text-muted);
-    font-size: var(--fs-base);
-    max-width: 35ch;
+    margin-bottom: 1.15rem;
 }
 
-/* 4. Regional Focus */
-.nl-regional-focus {
+.nl-about-story-links {
+    margin-top: 1.5rem;
+}
+
+/* Architectural Photo Card */
+.nl-about-photo-card {
+    margin: 0;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(31, 35, 40, 0.06);
+}
+
+.nl-about-photo-wrap {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.nl-about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+}
+
+.nl-about-photo-caption {
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.08);
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--color-text-muted);
+}
+
+/* 3. Section 2: Agency Contrast Ledger */
+.nl-about-contrast-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-alt);
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
 }
 
-.nl-regional-visual {
-    height: 100%;
-    min-height: 400px; /* Ensure visibility */
-    border-radius: var(--border-radius);
-    overflow: hidden;
+.nl-about-section-head {
+    max-width: 660px;
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
 }
 
-.nl-regional-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* Responsive Scaling */
-@media (max-width: 992px) {
-    .nl-values-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
-    }
-
-    .nl-regional-visual {
-        min-height: 300px;
-    }
-}
-
-@media (max-width: 768px) {
-    .nl-story-layout {
-        text-align: center;
-        align-items: center;
-    }
-
-    .nl-story-header h2 {
-        font-size: var(--fs-3xl);
-    }
-
-    .nl-story-content p {
-        font-size: var(--fs-base);
-    }
-
-    .nl-value-label {
-        font-size: var(--fs-lg);
-    }
-
-    .nl-value-item p {
-        max-width: none;
-    }
-
-    .nl-value-item::before {
-        display: none; /* Hide decorative dot on mobile */
-    }
-
-    .nl-regional-visual {
-        min-height: 250px;
-        margin-bottom: var(--space-lg);
-    }
-
-    .nl-grid-split {
-        gap: var(--space-lg);
-    }
-}
-
-/* --- PAGE STYLE: contact.css --- */
-/* 
-   Contact Page - High-Authority Editorial Layout
-   Discipline: Balanced, Informative, Conversion-Focused
-*/
-
-/* 1. Hero Section */
-.nl-contact-hero-cyber {
-    background-color: var(--color-bg-main);
-    padding: var(--space-4xl) 0 var(--space-xl);
-    position: relative;
-    overflow: hidden;
-}
-
-.nl-hero-content-cyber {
-    max-width: 800px;
-}
-
-.nl-contact-hero-cyber h1 {
-    font-size: clamp(3rem, 8vw, 5rem);
+.nl-about-section-head h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 1.14;
     color: var(--color-text-main);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin: var(--space-sm) 0 var(--space-md);
+    margin-bottom: 0.75rem;
 }
 
-.nl-contact-hero-cyber .nl-intro-text {
-    font-size: var(--fs-xl);
+.nl-about-section-head p {
+    font-size: 1.06rem;
+    line-height: 1.66;
     color: var(--color-text-muted);
-    max-width: 55ch;
-    line-height: 1.5;
+    margin-bottom: 0;
 }
 
-/* 2. Editorial Layout (Two Columns) */
-.nl-contact-main-cyber {
-    background-color: var(--color-bg-main);
-    padding-bottom: var(--space-4xl);
-}
-
-.nl-contact-editorial-layout {
+.nl-about-contrast-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4xl);
-    align-items: center; /* Center action col vertically with content */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
 }
 
-/* Column 1: Value/Authority */
-.nl-contact-value-col {
-    padding-right: var(--space-xl);
+.nl-contrast-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3vw, 2.35rem);
 }
 
-.nl-editorial-title {
-    font-size: var(--fs-3xl);
-    line-height: 1.1;
-    margin: var(--space-sm) 0 var(--space-2xl);
+.nl-contrast-card--traditional {
+    background-color: var(--color-bg-main);
+}
+
+.nl-contrast-card--newleaf {
+    background-color: var(--color-bg-alt);
+    border-top: 3px solid var(--color-primary);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.045);
+}
+
+.nl-contrast-head {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-contrast-head h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.42rem, 2.05vw, 1.7rem);
+    line-height: 1.22;
     color: var(--color-text-main);
+    margin-bottom: 0.45rem;
 }
 
-.nl-value-list {
+.nl-contrast-card--traditional .nl-contrast-head h3 {
+    color: rgba(31, 35, 40, 0.82);
+}
+
+.nl-contrast-head p {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-contrast-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: 1rem;
 }
 
-.nl-value-item {
-    display: flex;
-    gap: var(--space-lg);
-}
-
-.nl-value-icon {
-    font-family: var(--font-heading);
-    font-size: var(--fs-3xl);
-    color: var(--color-primary);
-    opacity: 0.2;
-    line-height: 1;
-    flex-shrink: 0;
-    width: 60px;
-}
-
-.nl-value-content h3 {
-    font-size: var(--fs-lg);
-    margin-bottom: var(--space-xs);
-    color: var(--color-text-main);
-}
-
-.nl-value-content p {
+.nl-contrast-list li {
+    position: relative;
+    padding-left: 1.45rem;
+    font-size: 0.98rem;
+    line-height: 1.62;
     color: var(--color-text-muted);
-    line-height: 1.6;
-    font-size: var(--fs-base);
 }
 
-/* 3. Local Booking Card (Human-Centric) */
-.nl-local-booking-card {
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: var(--space-2xl);
-    box-shadow: var(--shadow-md);
+.nl-contrast-list--muted li strong {
+    color: rgba(31, 35, 40, 0.84);
 }
 
-.nl-location-tag {
-    display: inline-block;
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-primary);
-    font-weight: 700;
-    margin-bottom: var(--space-sm);
-}
-
-.nl-card-title {
-    font-size: var(--fs-2xl);
+.nl-contrast-list--accent li strong {
     color: var(--color-text-main);
-    margin-bottom: var(--space-sm);
+}
+
+.nl-contrast-list--muted li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 8px;
+    height: 2px;
+    background-color: rgba(31, 35, 40, 0.28);
+}
+
+.nl-contrast-list--accent li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 8px;
+    height: 2px;
+    background-color: var(--color-primary-dark);
+}
+
+/* 4. Section 3: Regional Roots & Track Record */
+.nl-about-roots-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-about-roots-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.nl-about-roots-section .nl-about-photo {
+    object-position: center center;
+}
+
+/* 5. Responsive Breakpoints */
+@media (max-width: 920px) {
+    .nl-about-story-grid,
+    .nl-about-roots-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Keep text first and photo second on mobile for natural reading order */
+    .nl-about-roots-section .nl-about-photo-card {
+        order: 2;
+    }
+
+    .nl-about-roots-copy {
+        order: 1;
+    }
+}
+
+@media (max-width: 820px) {
+    .nl-about-contrast-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+    }
+}
+
+
+/* --- PAGE STYLE: contact.css --- */
+/* 
+   Contact Page Styles - New Leaf
+   Focus: Studio Photographic Hero, Interactive Topic Selector Form & Stacked Direct Sidebar
+*/
+
+/* 1. Scoped Contact Hero */
+.nl-contact-intro {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.64)), url('/assets/img/hero_contact.webp');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-light);
+}
+
+.nl-contact-intro h1,
+.nl-contact-intro .nl-intro-text {
+    color: var(--color-text-light);
+}
+
+/* 2. Contact Section & 2-Column Top-Aligned Grid */
+.nl-contact-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-contact-grid {
+    display: grid;
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+    align-items: start;
+}
+
+/* 3. Left Column: Architectural Form Card */
+.nl-contact-form-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3.2vw, 2.5rem);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.04);
+}
+
+.nl-contact-card-head {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.65rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-contact-card-head h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+    line-height: 1.18;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+}
+
+.nl-contact-card-head p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* Form Layout & Controls */
+.nl-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.nl-form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.nl-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.nl-form-label {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    line-height: 1.3;
+}
+
+.nl-form-optional {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.nl-form-optional.is-required {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+
+.nl-form-input {
+    width: 100%;
+    padding: 0.82rem 1rem;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.16);
+    border-radius: 4px;
+    color: var(--color-text-main);
+    font-family: inherit;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nl-form-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.65;
+}
+
+.nl-form-input:focus {
+    outline: none;
+    background-color: var(--color-bg-alt);
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 3px rgba(36, 194, 94, 0.14);
+}
+
+.nl-form-textarea {
+    resize: vertical;
+    min-height: 128px;
+}
+
+/* Interactive Topic Radio Tiles */
+.nl-topic-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.nl-topic-fieldset legend {
+    margin-bottom: 0.55rem;
+    padding: 0;
+}
+
+.nl-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.nl-topic-option {
+    position: relative;
+    cursor: pointer;
+    display: block;
+}
+
+.nl-topic-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.nl-topic-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    height: 100%;
+    padding: 0.85rem 0.85rem 0.85rem 2.05rem;
+    position: relative;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.14);
+    border-radius: 4px;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Custom Geometric Radio Indicator */
+.nl-topic-box::before {
+    content: "";
+    position: absolute;
+    left: 0.72rem;
+    top: 1rem;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(31, 35, 40, 0.32);
+    background-color: var(--color-bg-alt);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nl-topic-option:hover .nl-topic-box {
+    border-color: rgba(31, 35, 40, 0.32);
+}
+
+.nl-topic-option input[type="radio"]:focus-visible + .nl-topic-box {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.nl-topic-option input[type="radio"]:checked + .nl-topic-box {
+    background-color: var(--color-bg-alt);
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 4px 14px rgba(26, 142, 69, 0.08);
+}
+
+.nl-topic-option input[type="radio"]:checked + .nl-topic-box::before {
+    border-color: var(--color-primary-dark);
+    background-color: var(--color-primary-dark);
+    box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+.nl-topic-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    line-height: 1.25;
+}
+
+.nl-topic-sub {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.35;
+}
+
+.nl-btn--full {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+.nl-contact-submit {
+    margin-top: 0.25rem;
+    height: 48px;
+}
+
+/* 4. Right Column: Stacked Sidebar */
+.nl-contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.nl-booking-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.13);
+    border-top: 3px solid var(--color-primary);
+    border-radius: 6px;
+    padding: clamp(1.75rem, 2.8vw, 2.15rem);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.045);
+}
+
+.nl-booking-card h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.1vw, 1.78rem);
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0.6rem;
 }
 
 .nl-card-note {
-    font-size: var(--fs-base);
+    font-size: 0.96rem;
     color: var(--color-text-muted);
-    line-height: 1.6;
-    margin-bottom: var(--space-xl);
+    line-height: 1.62;
+    margin-bottom: 1.35rem;
 }
 
-/* Meta Info (Duration/Format) */
 .nl-booking-meta {
-    display: flex;
-    gap: var(--space-xl);
-    padding: var(--space-md) 0;
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: var(--space-xl);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid rgba(31, 35, 40, 0.1);
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+    margin-bottom: 1.35rem;
 }
 
 .nl-meta-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.2rem;
 }
 
 .nl-meta-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: 0.76rem;
     color: var(--color-text-muted);
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .nl-meta-value {
-    font-size: var(--fs-sm);
+    font-size: 0.94rem;
     color: var(--color-text-main);
     font-weight: 600;
 }
@@ -1666,1021 +2264,588 @@ p:last-child {
 .nl-booking-btn-area {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: 0.7rem;
+}
+
+.nl-booking-btn-area .nl-btn {
+    height: 46px;
 }
 
 .nl-simple-note {
-    font-size: var(--fs-xs);
+    font-size: 0.82rem;
     color: var(--color-text-muted);
-    font-style: italic;
     text-align: center;
+    line-height: 1.45;
+    margin-bottom: 0;
 }
 
-/* 3. FAQ Section (Light) */
-.nl-faq-cyber {
+/* Direct Studio Line Card */
+.nl-direct-card {
     background-color: var(--color-bg-alt);
-    padding: var(--space-4xl) 0;
-    border-top: 1px solid var(--color-border);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.65rem, 2.6vw, 2rem);
 }
 
-.nl-faq-title-cyber {
+.nl-direct-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.22;
     color: var(--color-text-main);
-    font-size: var(--fs-3xl);
+    margin-bottom: 1.1rem;
 }
 
-.nl-faq-grid-cyber {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.nl-faq-item-cyber {
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-lg) 0;
-}
-
-.nl-faq-question-cyber {
-    list-style: none;
-    cursor: pointer;
-    font-size: var(--fs-xl);
-    color: var(--color-text-main);
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nl-faq-question-cyber::after {
-    content: '+';
-    color: var(--color-primary);
-    font-size: 1.5rem;
-}
-
-.nl-faq-answer-cyber {
-    padding-top: var(--space-md);
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    max-width: 65ch;
-}
-
-/* Contact Form Styles */
-.nl-contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-}
-
-.nl-form-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-}
-
-.nl-form-label {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-main);
-}
-
-.nl-form-input {
-    width: 100%;
-    padding: var(--space-md);
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    color: var(--color-text-main);
-    font-family: inherit;
-    font-size: var(--fs-base);
-    transition: border-color 0.3s ease;
-}
-
-.nl-form-input::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.5;
-}
-
-.nl-form-input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
-
-.nl-form-textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-/* Responsive Adjustments */
-@media (max-width: 1024px) {
-    .nl-contact-editorial-layout {
-        grid-template-columns: 1fr;
-        gap: var(--space-3xl);
-    }
-    .nl-contact-value-col {
-        padding-right: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    .nl-contact-hero-cyber h1 {
-        font-size: 2.5rem;
-    }
-    .nl-editorial-title {
-        font-size: var(--fs-2xl);
-    }
-}
-
-/* --- PAGE STYLE: explore.css --- */
-/* 
-   Explore Page Styles - New Leaf
-   Focus: Editorial list, spacing-driven, minimalist hierarchy
-*/
-
-html {
-    scroll-behavior: smooth;
-}
-
-/* 1. Page Intro */
-.nl-explore-intro {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1493612276216-ee3925520721?auto=format&fit=crop&q=80&w=2000');
-    background-size: cover;
-    background-position: center;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text-light);
-}
-
-.nl-explore-intro .nl-eyebrow,
-.nl-explore-intro h1,
-.nl-explore-intro .nl-intro-text {
-    color: var(--color-text-light);
-}
-
-/* Custom Explore CTA */
-.nl-btn--explore {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #ffffff;
-    transition: all 0.3s ease;
-}
-
-.nl-btn--explore:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-}
-
-/* 2. Theme List (Gallery Grid) */
-.nl-theme-list {
+.nl-direct-list {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px; /* Gap for the border effect */
-    background-color: var(--color-border); /* Create internal borders via gap */
-    border: 1px solid var(--color-border); /* Outer border */
-}
-
-.nl-theme-item {
-    background-color: var(--color-bg-main); /* Card background */
-    padding: var(--space-xl);
     display: flex;
     flex-direction: column;
-    height: 100%;
+    gap: 1rem;
 }
 
-.nl-theme-layout {
+.nl-direct-list li {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-    height: 100%;
+    align-items: flex-start;
+    gap: 0.85rem;
 }
 
-/* 3. Theme Content */
-.nl-theme-content {
-    order: 2; /* Content below visual */
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+.nl-direct-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+    margin-top: 0.22rem;
 }
 
-.nl-theme-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: var(--space-sm);
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-}
-
-.nl-theme-content h2 {
-    font-size: var(--fs-2xl);
-    color: var(--color-text-main);
-    margin: 0;
-}
-
-.nl-theme-description {
-    font-size: var(--fs-base);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-lg);
-    line-height: 1.6;
-    flex-grow: 1; /* Push specs to bottom */
-}
-
-/* 4. Theme Details (Spec Sheet) */
-.nl-theme-details {
-    margin-top: auto; /* Pin to bottom of content area */
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--color-border);
-}
-
-.nl-specs-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-sm);
-    padding: 0;
-}
-
-.nl-spec-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: var(--fs-xs);
-}
-
-.nl-spec-item strong {
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-muted);
-    font-weight: 500;
-}
-
-.nl-spec-item span {
-    color: var(--color-text-main);
+.nl-direct-link {
+    display: block;
+    font-size: 0.96rem;
     font-weight: 600;
-    text-align: right;
+    color: var(--color-text-main);
+    line-height: 1.35;
 }
 
-/* 4b. Theme Dropdown (Feeling/Why) */
-.nl-theme-extra {
-    margin-top: var(--space-md);
-    border-top: 1px dashed var(--color-border);
-    padding-top: var(--space-sm);
-    font-size: var(--fs-xs);
-}
-
-.nl-theme-extra summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--color-primary);
-    list-style: none; /* Hide default arrow */
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: color 0.2s ease;
-}
-
-.nl-theme-extra summary::-webkit-details-marker {
-    display: none;
-}
-
-.nl-theme-extra summary::after {
-    content: '+';
-    font-weight: 400;
-    font-size: 1.2em;
-    line-height: 1;
-}
-
-.nl-theme-extra[open] summary::after {
-    content: '−';
-}
-
-.nl-theme-extra summary:hover {
+.nl-direct-link:hover {
     color: var(--color-primary-dark);
 }
 
-.nl-extra-content {
-    margin-top: var(--space-sm);
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    animation: fadeIn 0.3s ease-out;
-}
-
-.nl-extra-content p {
-    margin: 4px 0;
-}
-
-.nl-extra-content strong {
-    color: var(--color-text-main);
-} 
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* 5. Removed Theme Actions */
-.nl-theme-actions {
-    display: none;
-}
-
-/* 6. Visual Signatures */
-.nl-theme-visual {
-    order: 1; /* Visual on top */
-    width: 100%;
-    margin-bottom: var(--space-md);
-}
-
-.nl-visual-signature {
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 16/10; /* Slightly taller for card context */
-    border-radius: var(--border-radius);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--color-border);
-}
-
-/* Signatures styling remains same, mostly */
-.sig-text { font-size: 48px; }
-
-/* ... (Signature specific styles from before are kept conceptually, assuming global cascade handles them or I should re-include if I am replacing the whole block. I am replacing almost everything.) */
-
-.sig-accent {
-    position: absolute;
-    inset: 0;
-}
-
-/* Re-include sig specific logic to be safe since I'm overwriting the block */
-/* Fantasy Sig (Replaces Professional) */
-/* Fantasy Sig */
-.fantasy-sig { 
-    background: linear-gradient(135deg, #1a0f08 0%, #3e2723 50%, #d4af37 100%); 
-    border: 1px solid rgba(212, 175, 55, 0.25); 
-}
-.fantasy-sig .sig-text { 
-    font-family: 'Playfair Display', serif; 
-    color: #f5e6d3; 
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-} 
-.fantasy-sig .sig-accent { display: none; }
-
-/* Retro Sig */
-.retro-sig { 
-    background: linear-gradient(135deg, #111111 0%, #2a4435 50%, #b7ffcf 100%);
-    border: 1px solid rgba(183, 255, 207, .2); 
-}
-.retro-sig .sig-text { 
-    font-family: 'IBM Plex Mono', monospace; 
-    color: #ffffff; 
-    text-shadow: 0 0 8px rgba(0,0,0,0.5);
-}
-.retro-sig .sig-accent { display: none; }
-
-/* Future Sig */
-.future-sig { 
-    background: linear-gradient(135deg, #050612 0%, #1a3a5a 50%, #4fd1ff 100%);
-    border: 1px solid rgba(79, 209, 255, 0.22); 
-}
-.future-sig .sig-text { 
-    font-family: 'JetBrains Mono', monospace; 
-    color: #e9f0ff; 
-    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
-.future-sig .sig-accent { display: none; }
-
-/* Nature Sig */
-.nature-sig { 
-    background: linear-gradient(135deg, #1b2a22 0%, #4f6f5e 50%, #6bd18b 100%);
-    border: 1px solid #4f6f5e; 
-}
-.nature-sig .sig-text { 
-    font-family: 'Outfit', sans-serif; 
-    color: #ffffff; 
-    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-.nature-sig .sig-accent { display: none; }
-
-/* 7. Tags */
-/* 7. Tags */
-.nl-tag {
-    font-size: 10px;
-    padding: 4px 8px;
-    border-radius: 100px;
-    border: 1px solid currentColor;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-}
-
-/* Theme Specific Tag Styles */
-.theme-fantasy .nl-tag {
-    color: #ae8b2d; /* Gold/Bronze */
-    background-color: rgba(212, 175, 55, 0.08);
-    border-color: rgba(212, 175, 55, 0.3);
-}
-
-.theme-retro .nl-tag {
-    color: #2a4435; /* Dark Green Text for contrast if light bg, or lighter if dark bg. Keep readable. */
-    color: #2a8b55; /* Adjusted for readability on white/off-white */
-    background-color: rgba(183, 255, 207, 0.25);
-    border-color: rgba(42, 139, 85, 0.3);
-}
-
-.theme-future .nl-tag {
-    color: #007bb6; /* Cyan/Blue darkened */
-    background-color: rgba(79, 209, 255, 0.1);
-    border-color: rgba(79, 209, 255, 0.4);
-}
-
-.theme-nature .nl-tag {
-    color: #3a5244; /* Deep Forest */
-    background-color: rgba(107, 209, 139, 0.15);
-    border-color: rgba(79, 111, 94, 0.3);
-}
-
-/* 8. Action/Previews Section (Lab Style) */
-.nl-action-section {
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-light);
-    overflow: hidden;
-    position: relative;
-    padding: 12rem 0; /* Massive vertical spacing */
-    border-top: none;
-}
-
-.nl-action-section h2,
-.nl-action-section p,
-.nl-action-section .nl-eyebrow {
-    color: var(--color-text-light);
-    position: relative;
-    z-index: 2;
-}
-
-.nl-action-section h2 {
-    font-size: clamp(3rem, 8vw, 6rem);
-    line-height: 1;
-    margin-bottom: var(--space-md);
-    letter-spacing: -0.02em;
-    font-family: var(--font-heading);
-}
-
-.nl-action-section p {
-    font-size: var(--fs-xl);
-    max-width: 40ch;
-    margin-bottom: var(--space-xl);
-    opacity: 0.8;
-}
-
-.nl-action-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    position: relative;
-    gap: var(--space-2xl);
-}
-
-.nl-action-details {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.nl-explore-decor {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    /* Centered in its grid cell */
-    width: 100%;
-    height: 100%;
-}
-
-.nl-decor-circle {
-    width: 500px;
-    height: 500px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    position: relative;
-    animation: pulse-glow 8s infinite alternate ease-in-out;
-}
-
-.nl-decor-circle::before {
-    content: "";
-    position: absolute;
-    inset: -40px;
-    border: 1px solid rgba(255, 255, 255, 0.03);
-    border-radius: 50%;
-}
-
-.nl-decor-circle::after {
-    content: "";
-    position: absolute;
-    inset: 80px;
-    background: radial-gradient(circle at 50% 50%, var(--color-primary), transparent 70%);
-    opacity: 0.2;
-    filter: blur(80px);
-    border-radius: 50%;
-}
-
-@keyframes pulse-glow {
-    0% { transform: scale(1); opacity: 0.5; }
-    100% { transform: scale(1.1); opacity: 0.8; }
-}
-
-/* Responsive Scaling for Lab Section */
-@media (max-width: 900px) {
-    .nl-action-section {
-        padding: var(--space-3xl) 0;
-        text-align: center;
-    }
-    
-    .nl-action-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .nl-action-details {
-        align-items: center;
-    }
-
-    .nl-explore-decor {
-        margin-top: var(--space-2xl);
-    }
-
-    .nl-decor-circle {
-        width: 300px;
-        height: 300px;
-    }
-
-    .nl-action-section p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-@media (max-width: 900px) {
-    .nl-theme-list {
-        grid-template-columns: 1fr;
-    }
-    
-    .nl-theme-header-row {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-@media (max-width: 768px) {
-    .nl-theme-item {
-        padding: var(--space-lg);
-    }
-
-    .nl-theme-content h2 {
-        font-size: var(--fs-xl);
-    }
-
-    .nl-theme-description {
-        font-size: var(--fs-sm);
-        margin-bottom: var(--space-md);
-    }
-
-    .nl-visual-signature {
-        aspect-ratio: 16/9;
-    }
-
-    .sig-text {
-        font-size: 32px;
-    }
-
-    .nl-spec-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .nl-spec-item span {
-        text-align: left;
-    }
-
-    .nl-tag {
-        font-size: 9px;
-        padding: 3px 6px;
-    }
-
-    .nl-theme-tags {
-        gap: 4px;
-    }
-
-    .nl-theme-extra {
-        font-size: 11px;
-    }
-
-    .nl-specs-grid {
-        gap: var(--space-xs);
-    }
-}
-
-/* --- PAGE STYLE: process.css --- */
-/* 
-   Process Page Styles - New Leaf
-   Focus: Editorial Flow, Sticky Navigation, and Premium Typography
-*/
-
-/* 1. Page Intro */
-.nl-page-intro {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../../assets/img/process-hero.webp');
-    background-size: cover;
-    background-position: center;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text-light);
-}
-
-.nl-page-intro h1,
-.nl-page-intro .nl-intro-text,
-.nl-page-intro .nl-eyebrow {
-    color: var(--color-text-light);
-}
-
-/* 2. Process Editorial Layout */
-.nl-process-section {
-    padding: var(--space-3xl) 0;
-}
-
-.nl-process-layout {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: var(--space-4xl);
-    align-items: start;
-}
-
-/* 3. Sticky Navigation */
-.nl-process-sidebar {
-    position: sticky;
-    top: calc(var(--header-height, 70px) + var(--space-3xl));
-    padding-right: var(--space-xl);
-}
-
-.nl-process-nav-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-}
-
-.nl-process-nav-link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    text-decoration: none;
-    color: var(--color-text-muted);
-    transition: all var(--transition-standard);
-    position: relative;
-    padding: var(--space-xs) 0;
-}
-
-.nl-nav-num {
-    font-size: var(--fs-xl);
-    font-weight: 300;
-    font-family: var(--font-heading);
-    opacity: 0.4;
-    transition: opacity var(--transition-standard);
-}
-
-.nl-nav-label {
-    font-size: var(--fs-sm);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 500;
-    opacity: 0.6;
-    transition: opacity var(--transition-standard);
-}
-
-/* Active State */
-.nl-process-nav-link.is-active .nl-nav-num {
-    color: var(--color-primary);
-    font-weight: 700;
-    opacity: 1;
-}
-
-.nl-process-nav-link.is-active .nl-nav-label {
-    color: var(--color-text-main);
-    font-weight: 700;
-    opacity: 1;
-}
-
-/* Vertical indicator line */
-.nl-process-nav-link::before {
-    content: "";
-    position: absolute;
-    left: -24px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 2px;
-    height: 0;
-    background-color: var(--color-primary);
-    transition: height var(--transition-standard);
-}
-
-.nl-process-nav-link.is-active::before {
-    height: 70%;
-}
-
-/* 4. Process Content Blocks */
-.nl-process-content {
-    display: flex;
-    flex-direction: column;
-    gap: 160px; /* Generous breathing room */
-}
-
-.nl-step-block {
-    scroll-margin-top: 150px;
-    opacity: 0.3;
-    transform: translateY(20px);
-    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
-                transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    will-change: opacity, transform;
-}
-
-/* Optional: Animation for appearing blocks */
-.nl-step-block.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.nl-step-eyebrow {
+.nl-direct-sub {
     display: block;
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--color-primary);
-    margin-bottom: var(--space-md);
-    font-weight: 700;
-}
-
-.nl-step-headline {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1.1;
-    margin-bottom: var(--space-lg);
-    color: var(--color-text-main);
-    max-width: 15ch;
-}
-
-.nl-step-description {
-    font-size: var(--fs-lg);
+    font-size: 0.83rem;
     color: var(--color-text-muted);
-    max-width: 50ch;
-    line-height: 1.6;
-    margin-bottom: var(--space-3xl);
+    line-height: 1.45;
+    margin-top: 0.15rem;
 }
 
-/* 5. Process Card (Roles & Outcome) */
-.nl-process-card {
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    margin-top: var(--space-xl);
-    background-color: transparent;
-    transition: box-shadow var(--transition-standard);
-}
-
-.nl-process-card:hover {
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-}
-
-.nl-process-roles {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-
-.nl-role-col {
-    padding: var(--space-xl);
-}
-
-.nl-role-col:first-child {
-    border-right: 1px solid var(--color-border);
-}
-
-.nl-role-title {
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-md);
-    font-weight: 600;
-}
-
-/* Outcome Footer */
-.nl-process-outcome {
-    background-color: var(--color-bg-alt);
-    padding: var(--space-lg) var(--space-xl);
-    border-top: 1px solid var(--color-border);
-    display: flex;
-    gap: var(--space-xl);
-    align-items: baseline;
-}
-
-.nl-outcome-label {
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-primary);
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.nl-outcome-text {
-    font-size: var(--fs-md);
-    color: var(--color-text-main);
+.nl-direct-sub--accent {
+    color: var(--color-primary-dark);
     font-weight: 500;
 }
 
-/* List Styling Update */
-.nl-minimal-list li {
-    padding: 6px 0;
-    border-bottom: none;
-    padding-left: 20px;
+.nl-direct-report-callout {
+    margin-top: 1.35rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.1);
 }
 
-.nl-minimal-list li::before {
-    content: "•"; /* Dot instead of dash for this layout */
-    left: 0;
-    color: var(--color-border); /* Subtle dot */
-    font-weight: normal;
+.nl-direct-report-callout p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin-bottom: 0.55rem;
 }
 
-
-
-/* Responsive adjustment for card */
-@media (max-width: 768px) {
-    .nl-process-roles {
+/* 5. Responsive Breakpoints */
+@media (max-width: 980px) {
+    .nl-contact-grid {
         grid-template-columns: 1fr;
-    }
-    
-    .nl-role-col:first-child {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-    }
-
-    .nl-process-outcome {
-        flex-direction: column;
-        gap: var(--space-xs);
+        gap: 1.75rem;
     }
 }
 
-/* 6. Timeline & Collaboration Re-styling */
-.nl-timeline-card {
-    padding: var(--space-lg);
-    background: transparent;
-    border-left: 1px solid var(--color-border);
-    transition: border-color var(--transition-standard);
-}
-
-.nl-timeline-card:hover {
-    border-left-color: var(--color-primary);
-}
-
-.nl-collab-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-2xl);
-    margin-top: var(--space-xl);
-}
-
-.nl-collab-item h4 {
-    font-size: var(--fs-lg);
-    margin-bottom: var(--space-sm);
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--space-sm);
-    width: fit-content;
-}
-
-/* 7. Responsive Adjustments */
-@media (max-width: 1024px) {
-    .nl-process-layout {
-        grid-template-columns: 200px 1fr;
-        gap: var(--space-2xl);
-    }
-    
-    .nl-step-headline {
-        font-size: 2.5rem;
-    }
-}
-
-@media (max-width: 800px) {
-    .nl-process-layout {
-        display: block;
-    }
-
-    .nl-process-sidebar {
-        position: static;
-        margin-bottom: var(--space-2xl);
-        padding-right: 0;
-    }
-
-    .nl-process-nav-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: var(--space-sm);
-        -webkit-overflow-scrolling: touch;
-        gap: var(--space-lg);
-    }
-
-    .nl-process-nav-link {
-        white-space: nowrap;
-        padding: 0;
-    }
-
-    .nl-nav-num {
-        font-size: var(--fs-lg);
-    }
-
-    .nl-nav-label {
-        font-size: 10px;
-    }
-
-    .nl-process-nav-link::before {
-        display: none;
-    }
-
-    .nl-process-content {
-        gap: var(--space-3xl);
-    }
-
-    .nl-step-headline {
-        font-size: var(--fs-3xl);
-        max-width: none;
-    }
-
-    .nl-step-description {
-        font-size: var(--fs-base);
-        margin-bottom: var(--space-xl);
-    }
-
-    .nl-step-eyebrow {
-        font-size: 10px;
-        letter-spacing: 0.15em;
-    }
-
-    .nl-partnership-grid {
+@media (max-width: 720px) {
+    .nl-topic-grid {
         grid-template-columns: 1fr;
-        gap: var(--space-xl);
-    }
-
-    .nl-collab-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-xl);
-    }
-
-    .nl-collab-item h4 {
-        font-size: var(--fs-base);
-    }
-
-    .nl-timeline-card {
-        padding: var(--space-md);
-    }
-
-    .nl-timeline-card h4 {
-        font-size: var(--fs-base);
     }
 }
 
 @media (max-width: 600px) {
-    .nl-process-nav-list {
-        gap: var(--space-md);
+    .nl-form-row-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --- PAGE STYLE: process.css --- */
+/* 
+   Process Page Styles - New Leaf
+   Focus: Static 2x2 Architectural Grid, Diagnostic Callout, Division of Effort & Process FAQ
+*/
+
+/* 1. Scoped Process Hero */
+.nl-process-intro {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.68)), url('/assets/img/process-hero.webp');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-light);
+}
+
+.nl-process-intro h1,
+.nl-process-intro .nl-intro-text,
+.nl-process-intro .nl-eyebrow {
+    color: var(--color-text-light);
+}
+
+/* 2. Process Section & 2x2 Architectural Grid */
+.nl-process-section {
+    padding: var(--space-3xl) 0;
+}
+
+.nl-process-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+/* 3. Individual Step Cards (100% Static Opacity) */
+.nl-step-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3vw, 2.35rem);
+    scroll-margin-top: 100px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-step-card:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.05);
+}
+
+.nl-step-card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.nl-step-num {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(2.85rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--color-primary-dark);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    margin-bottom: 0.85rem;
+}
+
+.nl-step-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.1vw, 1.75rem);
+    line-height: 1.22;
+    margin-bottom: 1.15rem;
+    color: var(--color-text-main);
+}
+
+.nl-step-happens {
+    margin-bottom: 0;
+}
+
+.nl-step-happens p {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--color-text-main);
+    margin-bottom: 0;
+}
+
+.nl-step-effort {
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.1);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.nl-effort-label {
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-right: 0.25rem;
+}
+
+.nl-effort-text {
+    color: var(--color-text-muted);
+}
+
+/* 4. Subtle Diagnostic Callout Card Beneath the 2x2 Grid */
+.nl-process-diagnostic-card {
+    margin-top: 1.75rem;
+    width: 100%;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.13);
+    border-top: 3px solid var(--color-primary);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3vw, 2.35rem);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.04);
+}
+
+.nl-process-diagnostic-card h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.48rem, 2.2vw, 1.82rem);
+    line-height: 1.22;
+    color: var(--color-text-main);
+    margin-bottom: 0.8rem;
+}
+
+.nl-process-diagnostic-card p {
+    max-width: 74ch;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--color-text-muted);
+    margin-bottom: 1.65rem;
+}
+
+.nl-process-diagnostic-card p strong {
+    color: var(--color-text-main);
+}
+
+.nl-diagnostic-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.nl-diagnostic-actions .nl-btn {
+    height: 44px;
+    padding: 0 1.5rem;
+    font-size: var(--fs-xs);
+    line-height: 1;
+}
+
+.nl-diagnostic-actions .nl-link-arrow {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin: 0;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.11em;
+}
+
+/* 5. Division of Effort: Your Plate vs. My Plate */
+.nl-process-split-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nl-process-subhead {
+    max-width: 650px;
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.nl-process-subhead h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 0.75rem;
+}
+
+.nl-process-subhead p {
+    font-size: 1.06rem;
+    line-height: 1.66;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-responsibility-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+.nl-resp-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3vw, 2.35rem);
+}
+
+.nl-resp-card--handled {
+    background-color: var(--color-bg-alt);
+    border-top: 3px solid var(--color-primary);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.045);
+}
+
+.nl-resp-head {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-resp-head h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.1vw, 1.72rem);
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0.45rem;
+}
+
+.nl-resp-head p {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-resp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.nl-resp-list li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+}
+
+.nl-resp-list li strong {
+    color: var(--color-text-main);
+}
+
+.nl-resp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 8px;
+    height: 2px;
+    background-color: var(--color-primary-dark);
+}
+
+/* 6. Process FAQ Accordion */
+.nl-process-faq-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-process-faq-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+.nl-process-faq-intro h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.55rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 0.75rem;
+}
+
+.nl-process-faq-intro p {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin-bottom: 1.1rem;
+}
+
+.nl-faq-prompt {
+    font-size: 0.96rem;
+    margin-bottom: 0;
+}
+
+.nl-process-faq-list {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.nl-process-faq-item {
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-process-faq-item:last-child {
+    border-bottom: none;
+}
+
+.nl-process-faq-summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr 32px;
+    align-items: center;
+    column-gap: 1.5rem;
+    margin: 0;
+    padding: 1.4rem 1.75rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.12rem, 1.5vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text-main);
+    user-select: none;
+    transition: color var(--transition-fast);
+}
+
+.nl-process-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.nl-process-faq-summary::marker {
+    display: none;
+    content: "";
+}
+
+.nl-process-faq-question {
+    min-width: 0;
+}
+
+.nl-process-faq-summary:hover {
+    color: var(--color-primary-dark);
+}
+
+.nl-process-faq-summary:hover .nl-faq-toggle-icon {
+    border-color: rgba(31, 35, 40, 0.34);
+}
+
+.nl-faq-toggle-icon {
+    position: relative;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.16);
+    border-radius: 4px;
+    color: var(--color-text-main);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nl-faq-toggle-icon::before,
+.nl-faq-toggle-icon::after {
+    content: "";
+    position: absolute;
+    background-color: currentColor;
+    border-radius: 1px;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* Exact integer centering inside 30x30 inner box */
+.nl-faq-toggle-icon::before {
+    width: 12px;
+    height: 2px;
+    top: 14px;
+    left: 9px;
+}
+
+.nl-faq-toggle-icon::after {
+    width: 2px;
+    height: 12px;
+    top: 9px;
+    left: 14px;
+}
+
+.nl-process-faq-item[open] .nl-faq-toggle-icon {
+    background-color: var(--color-text-main);
+    border-color: var(--color-text-main);
+    color: #ffffff;
+}
+
+.nl-process-faq-item[open] .nl-process-faq-summary:hover .nl-faq-toggle-icon {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.nl-process-faq-item[open] .nl-faq-toggle-icon::after {
+    transform: scaleY(0);
+    opacity: 0;
+}
+
+.nl-process-faq-answer {
+    padding: 0 calc(1.75rem + 32px + 1.5rem) 1.5rem 1.75rem;
+}
+
+.nl-process-faq-answer p {
+    max-width: 66ch;
+    font-size: 0.98rem;
+    line-height: 1.68;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-process-faq-answer p strong {
+    color: var(--color-text-main);
+}
+
+/* 7. Responsive Breakpoints */
+@media (max-width: 960px) {
+    .nl-process-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
     }
 
-    .nl-step-block {
-        scroll-margin-top: 100px;
+    .nl-process-faq-intro {
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 820px) {
+    .nl-process-grid,
+    .nl-responsibility-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
     }
 
-    .nl-role-col {
-        padding: var(--space-lg);
+    .nl-process-diagnostic-card {
+        margin-top: 1.35rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .nl-diagnostic-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
     }
 
-    .nl-role-title {
-        font-size: 10px;
+    .nl-diagnostic-actions .nl-btn,
+    .nl-diagnostic-actions .nl-link-arrow {
+        width: 100%;
+        justify-content: center;
     }
 
-    .nl-minimal-list li {
-        font-size: var(--fs-sm);
-        padding: 4px 0;
+    .nl-diagnostic-actions .nl-link-arrow {
+        border: 1px solid rgba(31, 35, 40, 0.16);
+        border-radius: var(--border-radius);
     }
 
-    .nl-process-outcome {
-        padding: var(--space-md);
+    .nl-process-faq-summary {
+        padding: 1.15rem 1.25rem;
+        column-gap: 1rem;
     }
 
-    .nl-outcome-label {
-        font-size: 10px;
-    }
-
-    .nl-outcome-text {
-        font-size: var(--fs-sm);
+    .nl-process-faq-answer {
+        padding: 0 1.25rem 1.3rem;
     }
 }
 
@@ -2688,409 +2853,574 @@ html {
 /* --- PAGE STYLE: services.css --- */
 /* 
    Services Page Styles - New Leaf
-   Focus: Structured expertise, Clear inclusions, and Clarity
+   Focus: "Launch Fast, Pay Over Time" — Entry Funnel, Monthly-First 3-Tier Builds, Care & Add-Ons
 */
 
-/* 1. Page Intro */
-.nl-page-intro {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../assets/img/hero_services.webp');
+html {
+    scroll-behavior: smooth;
+}
+
+/* 1. Services Hero */
+.nl-services-intro {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)), url('/assets/img/hero_services.webp');
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--color-border);
     color: var(--color-text-light);
 }
 
-.nl-page-intro h1,
-.nl-page-intro .nl-intro-text,
-.nl-page-intro .nl-eyebrow {
+.nl-services-intro h1,
+.nl-services-intro .nl-intro-text,
+.nl-services-intro .nl-eyebrow {
     color: var(--color-text-light);
 }
 
-/* 2. Services List (Editorial Row Style) */
-.nl-services-grid {
+.nl-btn--hero-ghost {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--color-text-light);
+}
+
+.nl-btn--hero-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--color-text-light);
+    color: #ffffff;
+}
+
+.nl-entry-section,
+.nl-pricing-section,
+.nl-care-addons-section {
+    scroll-margin-top: 84px;
+}
+
+/* 2. Section Headers */
+.nl-pricing-header {
+    max-width: 660px;
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.nl-pricing-header--split {
+    max-width: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nl-pricing-header-copy {
+    max-width: 620px;
+}
+
+.nl-upfront-callout {
     display: flex;
     flex-direction: column;
-    margin-top: var(--space-xl);
+    gap: 0.2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-primary);
 }
 
-.nl-service-item {
-    border-top: 1px solid var(--color-border);
-    padding: var(--space-xl) 0;
-    transition: var(--transition-standard);
-    cursor: pointer;
-}
-
-.nl-service-item:last-child {
-    border-bottom: 1px solid var(--color-border);
-}
-
-.nl-service-item-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-xl);
-}
-
-.nl-service-main {
-    display: flex;
-    gap: var(--space-xl);
-    align-items: baseline;
-}
-
-.nl-service-cat {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--color-text-muted);
-    letter-spacing: 0.1em;
-    min-width: 2rem; /* Fixed width for alignment */
-}
-
-.nl-service-item h3 {
-    font-size: var(--fs-2xl);
-    margin-bottom: 0;
-    color: var(--color-text-muted);
-    transition: color var(--transition-fast);
-}
-
-.nl-service-item:hover h3,
-.nl-service-item.is-active h3 {
+.nl-upfront-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.25;
     color: var(--color-text-main);
 }
 
-.nl-service-learn {
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    opacity: 0.5;
-    transition: transform var(--transition-standard), opacity var(--transition-fast);
-}
-
-.nl-service-item:hover .nl-service-learn {
-    opacity: 1;
-    /* No translation for the plus, just opacity */
-}
-
-/* Rotate to X when active */
-.nl-service-item.is-active .nl-service-learn {
-    transform: rotate(45deg);
-    opacity: 1;
-    color: var(--color-primary); /* Highlight when open */
-}
-
-/* 2.5 Progressive Disclosure (Collapsible Body) */
-.nl-service-body {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-height var(--transition-slow), opacity var(--transition-slow);
-}
-
-.nl-service-item.is-active .nl-service-body {
-    max-height: 2000px; /* Increased to prevent content cut-off */
-    opacity: 1;
-    padding-top: var(--space-lg);
-    padding-bottom: var(--space-xl);
-}
-
-.nl-service-body-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    max-width: 900px;
-    margin-left: calc(2rem + var(--space-xl)); /* Align with heading (cat width + gap) */
-}
-
-.nl-service-desc-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.nl-service-cta-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: var(--space-md);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: gap var(--transition-fast);
-}
-
-.nl-service-cta-link:hover {
-    gap: 12px;
-}
-
-/* Included List within Service Item */
-.nl-included-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-}
-
-.nl-included-list li {
-    font-size: var(--fs-sm);
+.nl-upfront-sub {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.45;
     color: var(--color-text-muted);
 }
 
-.nl-service-details-grid {
+.nl-pricing-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.65rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 0.75rem;
+}
+
+.nl-pricing-header p {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 3. Section A: Entry Funnel 2-Card Grid */
+.nl-audit-banner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-xl);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+.nl-audit-col {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 2.25rem 2rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-audit-col:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.05);
+}
+
+.nl-audit-col--credit {
+    border-top: 3px solid var(--color-primary);
+}
+
+.nl-plan-kicker {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.4rem;
+}
+
+.nl-audit-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 0.85rem;
+}
+
+.nl-audit-top h3 {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0;
+}
+
+.nl-audit-price-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.nl-audit-price {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-main);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.nl-audit-flat {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-top: 0.25rem;
+}
+
+.nl-audit-desc {
+    font-size: 1rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-audit-col .nl-plan-cta {
+    margin-top: auto;
+}
+
+/* 4. Section B: Monthly-First 3-Tier Build Columns */
+.nl-cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.nl-cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+.nl-plan-col {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 2.25rem 2rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-standard);
+}
+
+.nl-plan-col:hover {
+    border-color: rgba(31, 35, 40, 0.28);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.05);
+}
+
+.nl-plan-col--featured {
+    background-color: #FFFFFF;
+    border-top: 3px solid var(--color-primary);
+}
+
+.nl-plan-head {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-plan-head h3 {
+    font-family: var(--font-heading);
+    font-size: 1.48rem;
+    line-height: 1.22;
+    color: var(--color-text-main);
+    margin-bottom: 1rem;
+}
+
+/* Primary Monthly Price Display */
+.nl-monthly-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.nl-monthly-amount {
+    font-family: var(--font-heading);
+    font-size: clamp(2.45rem, 3.2vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.nl-monthly-amount small {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    margin-left: 0.08rem;
+}
+
+.nl-monthly-term {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+
+.nl-plan-fit {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--color-text-main);
+    margin-bottom: 0;
+}
+
+/* Deliverables List */
+.nl-plan-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.nl-plan-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--color-text-main);
+}
+
+.nl-plan-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7rem;
+    width: 8px;
+    height: 2px;
+    background-color: var(--color-primary-dark);
+}
+
+/* CTA Placement: Desktop Bottom vs Mobile Above-the-Fold */
+.nl-plan-cta--mobile-top {
+    display: none;
+}
+
+.nl-plan-cta--desktop-bottom {
+    margin-top: auto;
+}
+
+.nl-plan-cta .nl-btn {
+    width: 100%;
+    text-align: center;
+}
+
+.nl-btn--outline-dark {
+    background-color: transparent;
+    border-color: rgba(31, 35, 40, 0.28);
+    color: var(--color-text-main);
+}
+
+.nl-btn--outline-dark:hover {
+    background-color: var(--color-text-main);
+    border-color: var(--color-text-main);
+    color: var(--color-text-light);
+}
+
+.nl-btn--dark {
+    background-color: var(--color-text-main);
+    border-color: var(--color-text-main);
+    color: var(--color-text-light);
+}
+
+.nl-btn--dark:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* 5. Section C: Ongoing Hosting & Modular A La Carte Add-Ons */
+.nl-care-grid {
+    margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.nl-care-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: 2.25rem 2rem;
+}
+
+.nl-care-card--accent {
+    border-top: 3px solid var(--color-primary);
+}
+
+.nl-care-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.nl-care-head h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0;
+}
+
+.nl-care-price {
+    font-family: var(--font-heading);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-main);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.nl-care-price small {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-left: 0.1rem;
+}
+
+.nl-care-intro {
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.09);
+}
+
+.nl-care-card .nl-plan-list {
+    margin-bottom: 1.5rem;
+}
+
+.nl-care-scope {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.09);
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* A La Carte Add-Ons Menu Grid */
+.nl-addons-block {
+    padding-top: clamp(2.5rem, 4vw, 3.5rem);
+    border-top: 1px solid rgba(31, 35, 40, 0.12);
+}
+
+.nl-addons-header {
+    margin-bottom: 1.75rem;
+}
+
+.nl-addons-header h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 0.45rem;
+}
+
+.nl-addons-header p {
+    font-size: 1.02rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-inline-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    border-bottom: 1px solid rgba(31, 35, 40, 0.35);
+    padding-bottom: 1px;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nl-inline-cta span {
+    display: inline-block;
+    transition: transform var(--transition-fast);
+}
+
+.nl-inline-cta:hover {
+    color: var(--color-primary-dark);
+    border-bottom-color: var(--color-primary-dark);
+}
+
+.nl-inline-cta:hover span {
+    transform: translateX(3px);
+}
+
+.nl-addons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.nl-addon-item {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.1);
+    border-radius: 6px;
+    padding: 1.4rem 1.5rem;
+}
+
+.nl-addon-item h4 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    line-height: 1.28;
+    color: var(--color-text-main);
+    margin-bottom: 0.45rem;
+}
+
+.nl-addon-item p {
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 6. Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .nl-cols-3 {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+    }
+
+    /* Surface "Book a Call" immediately under monthly price on mobile & tablet */
+    .nl-plan-cta--mobile-top {
+        display: block;
+        margin-bottom: 1.4rem;
+    }
+
+    .nl-plan-cta--desktop-bottom {
+        display: none;
+    }
+
+    .nl-plan-list {
+        margin-bottom: 0;
+    }
+
+    .nl-addons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .nl-cols-2 {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+    }
+
+    .nl-audit-banner {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+    }
 }
 
 @media (max-width: 600px) {
-    .nl-service-details-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-    }
-}
-
-
-
-/* 4. Engagement Options */
-/* 4. Engagement Options */
-.nl-engagement-options {
-    margin-top: var(--space-xl);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
-    border-top: none; /* Removing container border as we'll use item borders */
-}
-
-.nl-option-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--color-border);
-}
-
-.nl-option-col h4 {
-    font-size: var(--fs-xl);
-    margin-bottom: 0;
-    color: var(--color-text-main);
-}
-
-.nl-option-col p {
-    color: var(--color-text-muted);
-    font-size: var(--fs-base);
-    line-height: 1.5;
-    margin-bottom: 0;
-}
-
-@media (max-width: 768px) {
-    .nl-services-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
+    .nl-plan-col,
+    .nl-plan-inner,
+    .nl-audit-col,
+    .nl-care-card {
+        padding: 1.65rem 1.35rem;
     }
 
-    .nl-service-item-header {
+    .nl-addons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nl-audit-top {
         flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-md);
+        gap: 0.5rem;
     }
 
-    .nl-service-main {
-        flex-direction: column;
-        gap: var(--space-xs);
-        width: 100%;
-    }
-
-    .nl-service-item h3 {
-        font-size: var(--fs-xl);
-    }
-
-    .nl-service-learn {
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
-    .nl-service-item {
-        position: relative;
-        padding: var(--space-lg) 0;
-    }
-
-    .nl-service-body-content {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
-        margin-left: 0;
-        max-width: none;
-    }
-
-    .nl-included-list {
-        grid-template-columns: 1fr;
-    }
-
-    .nl-engagement-options {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
-    }
-
-    .nl-option-col h4 {
-        font-size: var(--fs-lg);
+    .nl-audit-price-wrap {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.4rem;
     }
 }
 
-/* Interventions & Engagement Section (List Style) */
-.nl-interventions {
-    background-color: transparent;
-    border: none;
-    margin-top: var(--space-2xl);
-    padding-bottom: var(--space-xl);
-}
-
-.nl-engagement-models {
-    background-color: transparent;
-    border: none;
-    margin-top: var(--space-3xl);
-    padding-top: var(--space-xl);
-}
-
-.nl-intervention-grid {
-    display: flex;
-    flex-direction: column;
-    margin-top: var(--space-xl);
-}
-
-.nl-intervention-card {
-    display: grid;
-    grid-template-columns: 2rem 1.5fr 2fr 1fr; /* Cat | Title+Tag | Desc | CTA */
-    gap: var(--space-xl);
-    align-items: baseline;
-    padding: var(--space-3xl) 0;
-    margin-bottom: var(--space-3xl);
-    border-top: 1px solid var(--color-border);
-    background: transparent;
-    transition: background-color var(--transition-fast);
-}
-
-.nl-intervention-card:last-child {
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: 0;
-}
-
-.nl-intervention-card:hover {
-    background-color: transparent;
-    border-color: var(--color-text);
-}
-
-/* 1. Header Area (Title + Tag) */
-.nl-intervention-head {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-xs);
-    margin-bottom: 0;
-}
-
-.nl-intervention-head h3 {
-    font-size: var(--fs-xl); /* Match main list size */
-    font-family: var(--font-heading);
-    color: var(--color-text);
-    margin: 0;
-    line-height: 1.2;
-}
-
-.nl-scope-tag {
-    font-size: 0.7rem;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
-    padding: 0.2rem 0.6rem;
-    border-radius: 99px;
-    white-space: nowrap;
-    display: inline-block;
-    width: fit-content;
-}
-
-/* 2. Description Area */
-.nl-intervention-card p {
-    color: var(--color-text-muted);
-    font-size: var(--fs-base);
-    line-height: 1.6;
-    margin: 0;
-    max-width: 50ch;
-}
-
-/* 3. Footer/CTA Area */
-.nl-intervention-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end; /* Right align CTA */
-    gap: var(--space-2xs);
-    padding-top: 0;
-    padding-bottom: var(--space-xl);
-    border-top: none;
-    text-align: right;
-}
-
-.nl-outcome-label {
-    font-size: 0.7rem; /* Tiny label */
-    font-weight: 600;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    display: block;
-}
-
-.nl-text-link {
-    font-size: var(--fs-sm);
-    color: var(--color-text);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.nl-text-link:hover {
-    color: var(--color-accent);
-}
-
-/* Numbering Column (Pseudo-element or explicit) */
-/* Note: We will use the scope tag as the 'meta' column or add an explicit counter if needed. 
-   For now, the grid column '2rem' acts as the gutter/number space similar to the main list. 
-   We will rely on the HTML structure adjusting slightly to put something in that first col if needed, 
-   or leave it valid empty space for alignment. 
-*/
-
-@media (max-width: 900px) {
-    .nl-intervention-card {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-    }
-    
-    .nl-intervention-footer {
-        align-items: flex-start;
-        text-align: left;
-        margin-top: var(--space-sm);
-    }
-}
 
 /* --- PAGE STYLE: work.css --- */
 /* 
    Work Page Styles - New Leaf
-   Focus: Flowing Deck, Sticky Interaction, Immersive Scroll
+   Focus: Editorial Case Study Rows, Live Browser Screenshots + Client Logo Badges, Slide-Over Drawer
 */
 
-/* 1. Work Intro & Filter UI */
+/* 1. Work Page Hero */
 .nl-work-intro {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../assets/img/verdant.webp');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/assets/img/verdant.webp');
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--color-border);
@@ -3112,473 +3442,734 @@ html {
     opacity: 1;
 }
 
-.nl-work-filter {
-    display: flex;
-    gap: var(--space-md);
-    margin-top: var(--space-xl);
-    flex-wrap: wrap;
+/* 2. Editorial Case Study List */
+.nl-portfolio {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-3xl);
 }
 
-.nl-filter-btn {
+.nl-case-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.nl-case-row {
+    display: grid;
+    grid-template-columns: 1.14fr 0.86fr;
+    gap: clamp(2rem, 5vw, 4.75rem);
+    align-items: center;
+    padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+    scroll-margin-top: 90px;
+}
+
+.nl-case-row:last-child {
+    border-bottom: none;
+}
+
+@media (min-width: 961px) {
+    .nl-case-row--reverse {
+        grid-template-columns: 0.86fr 1.14fr;
+    }
+
+    .nl-case-row--reverse .nl-case-media-col {
+        order: 2;
+    }
+
+    .nl-case-row--reverse .nl-case-info-col {
+        order: 1;
+    }
+}
+
+/* 3. Studio Browser Screenshot + Client Logo Card */
+.nl-showcase-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.11);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 22px 54px rgba(31, 35, 40, 0.08), 0 2px 10px rgba(31, 35, 40, 0.03);
+    cursor: pointer;
+    transition: transform 360ms var(--ease-out-soft), box-shadow 360ms var(--ease-out-soft), border-color 240ms ease;
+}
+
+.nl-showcase-card:hover,
+.nl-showcase-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 68px rgba(31, 35, 40, 0.13), 0 6px 16px rgba(31, 35, 40, 0.05);
+    border-color: rgba(31, 35, 40, 0.24);
+}
+
+.nl-browser-bar {
+    height: 36px;
+    padding: 0 1rem;
+    background-color: #FAFAF9;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.nl-browser-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.nl-browser-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(31, 35, 40, 0.18);
+    transition: background-color var(--transition-fast);
+}
+
+.nl-showcase-card:hover .nl-browser-dots span:nth-child(1) {
+    background-color: rgba(31, 35, 40, 0.36);
+}
+
+.nl-showcase-card:hover .nl-browser-dots span:nth-child(3) {
+    background-color: var(--color-primary);
+}
+
+.nl-browser-url {
     font-family: var(--font-body);
-    font-size: var(--fs-xs);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+    background-color: rgba(31, 35, 40, 0.045);
+    padding: 0.16rem 0.75rem;
+    border-radius: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nl-browser-hint {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-dark);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 240ms var(--ease-out-soft), transform 240ms var(--ease-out-soft);
+    flex-shrink: 0;
+}
+
+.nl-showcase-card:hover .nl-browser-hint {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.nl-showcase-viewport {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.nl-showcase-shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 600ms var(--ease-out-soft);
+}
+
+.nl-showcase-card:hover .nl-showcase-shot {
+    transform: scale(1.022);
+}
+
+/* Client Logo Corner Badge */
+.nl-client-logo-badge {
+    position: absolute;
+    left: 0.9rem;
+    bottom: 0.9rem;
+    z-index: 4;
+    width: 60px;
+    height: 60px;
+    padding: 7px;
+    border-radius: 12px;
+    background-color: rgba(252, 251, 248, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: transform 300ms var(--ease-out-soft);
+}
+
+.nl-showcase-card:hover .nl-client-logo-badge {
+    transform: scale(1.04);
+}
+
+.nl-client-logo-badge img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.nl-showcase-cta-pill {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 5;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    background-color: rgba(24, 28, 32, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    padding: 0.5rem 0;
-    color: rgba(255, 255, 255, 0.7); 
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-    transition: var(--transition-fast);
-}
-
-.nl-filter-btn:hover,
-.nl-filter-btn.is-active {
-    color: var(--color-text-light);
-    border-bottom-color: var(--color-text-light);
-}
-
-/* 2. The Flowing Deck (Sticky Stack) */
-.nl-deck-container {
-    position: relative;
-    padding-bottom: 10vh; /* Space at end */
-}
-
-.nl-deck-card {
-    position: sticky;
-    top: 120px; /* Default sticky top (below header) */
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-lg);
-    overflow: hidden;
-    margin-bottom: var(--space-2xl); /* Space between cards in flow */
-    box-shadow: 0 -10px 40px rgba(0,0,0,0.05); /* Suggest depth upwards */
-    height: 600px; /* Fixed height for consistent stacking */
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    transform-origin: center top;
-    transition: transform 0.1s linear; /* Smooth micro-interactions if needed */
-}
-
-/* Staggered Tops for Stacking Effect based on index provided in HTML or simple nth-child */
-.nl-deck-card:nth-child(1) { top: 100px; }
-.nl-deck-card:nth-child(2) { top: 120px; }
-.nl-deck-card:nth-child(3) { top: 140px; }
-.nl-deck-card:nth-child(4) { top: 160px; }
-.nl-deck-card:nth-child(5) { top: 180px; }
-.nl-deck-card:nth-child(6) { top: 200px; }
-.nl-deck-card:nth-child(7) { top: 220px; }
-
-/* In case of more items, they just stack at 200px or loop styles via JS, but CSS covers most cases */
-
-.nl-deck-media {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
-    border-right: 1px solid var(--color-border);
-    /* For Overlay Button */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Redesigned Overlay Button */
-.nl-case-overlay-btn {
-    position: absolute;
-    z-index: 20;
     opacity: 0;
-    transform: translateY(10px);
-    transition: all var(--transition-standard);
-    
-    /* Readable High-Contrast Style */
-    background-color: #ffffff;
-    color: #000000;
-    border: none;
-    padding: 1rem 2rem;
-    border-radius: 100px; /* Capsule shape */
-    
-    /* Typography */
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    
-    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    transform: translateY(6px);
+    transition: opacity 240ms var(--ease-out-soft), transform 240ms var(--ease-out-soft);
+    pointer-events: none;
 }
 
-.nl-case-overlay-btn::after {
-    content: '→';
-    display: inline-block;
-    transition: transform 0.2s ease;
-}
-
-.nl-case-overlay-btn:hover {
-    background-color: var(--color-primary);
-    color: #ffffff;
-    transform: translateY(0) scale(1.05);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-.nl-case-overlay-btn:hover::after {
-    transform: translateX(4px);
-}
-
-.nl-deck-card:hover .nl-case-overlay-btn {
+.nl-showcase-card:hover .nl-showcase-cta-pill {
     opacity: 1;
     transform: translateY(0);
 }
 
-.nl-deck-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    /* Darker overlay for better text readability */
-    background: rgba(0, 0, 0, 0.4); 
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-    z-index: 10;
-    backdrop-filter: blur(2px); /* Slight blur helps text pop */
-}
-
-.nl-deck-card:hover .nl-deck-media::after {
-    opacity: 1;
-}
-
-/* Critical Fix: Reset transform context for fixed modal */
-/* Case Study Reading Mode State */
-.nl-deck-card.is-reading {
-    position: static !important; /* CRITICAL: Static position releases the fixed child from the card's stacking context */
-    height: auto !important; 
-    min-height: 80vh; 
-    grid-template-columns: 1fr; 
-    overflow: visible !important;
-    z-index: 1000 !important;
-    margin-bottom: var(--space-3xl);
-    transform: none !important;
-    transition: none !important;
-}
-
-.nl-deck-card.is-reading .nl-deck-media,
-.nl-deck-card.is-reading .nl-deck-content {
-    display: none !important; /* Hide summary view when reading */
-}
-
-
-.nl-deck-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--transition-slow);
-}
-
-.nl-deck-card:hover .nl-deck-img {
-    transform: scale(1.03);
-}
-
-.nl-deck-content {
-    padding: var(--space-2xl);
+/* 4. Editorial Project Copy Column */
+.nl-case-info-col {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: flex-start;
 }
 
-.nl-deck-meta {
-    display: flex;
-    gap: var(--space-md);
-    margin-bottom: var(--space-lg);
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-primary);
-    font-weight: 600;
-}
-
-.nl-deck-title {
+.nl-case-title {
     font-family: var(--font-heading);
-    font-size: var(--fs-4xl);
-    line-height: 1.1;
-    margin-bottom: var(--space-md);
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    line-height: 1.12;
+    color: var(--color-text-main);
+    margin-bottom: 0.45rem;
 }
 
-.nl-deck-desc {
-    font-size: var(--fs-lg);
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    margin-bottom: var(--space-2xl);
-    max-width: 45ch;
-}
-
-.nl-demo-disclaimer {
-    display: block;
-    font-size: var(--fs-xs);
-    font-style: italic;
-    color: var(--color-text-muted);
-    opacity: 0.8;
-    margin-top: calc(var(--space-md) * -1); /* Pull up closer to description */
-    margin-bottom: var(--space-lg);
-    max-width: 45ch;
-}
-
-.nl-view-case {
-    align-self: flex-start;
-}
-
-.nl-card-actions {
+.nl-case-eyebrow {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
     flex-wrap: wrap;
-    margin-top: auto; /* Push to bottom if content is short, though justify-content:center is set on parent */
-    align-self: flex-start;
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
 }
 
-/* Responsive: Disable sticky on mobile for better usability */
-@media (max-width: 1100px) {
-    .nl-deck-card {
-        height: auto;
-        min-height: 500px;
-        grid-template-columns: 1fr;
-        grid-template-rows: 300px 1fr;
-    }
-    
-    .nl-deck-media {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-    }
+.nl-case-cat,
+.nl-case-year {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 768px) {
-    .nl-deck-card {
-        position: relative; /* Unlock sticky */
-        top: auto !important; /* Reset staggered tops */
-        margin-bottom: var(--space-xl);
-        grid-template-rows: 250px auto;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    }
-
-    .nl-deck-title {
-        font-size: var(--fs-2xl);
-    }
-
-    .nl-deck-content {
-        padding: var(--space-lg);
-    }
+.nl-case-desc {
+    font-size: 1.05rem;
+    line-height: 1.68;
+    color: var(--color-text-muted);
+    margin-bottom: 1.85rem;
+    max-width: 48ch;
 }
 
-/* --- Case Study Reading Mode --- */
-
-.nl-case-study-view {
-    position: fixed; /* Take over the entire viewport */
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--color-bg-alt); 
-    z-index: 10000; /* Above everything including header */
-    display: none; /* Hide by default */
-    flex-direction: column;
-    touch-action: manipulation;
+.nl-case-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
 }
 
-.nl-deck-card.is-reading .nl-case-study-view {
-    display: flex; /* Show when reading */
+.nl-btn-case {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 44px;
+    padding: 0 1.6rem;
+    border-radius: 100px;
+    background-color: var(--color-text-main);
+    border: 1px solid var(--color-text-main);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: all 260ms var(--ease-out-soft);
+}
+
+.nl-btn-case-arrow {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    transition: transform 240ms var(--ease-out-soft);
+}
+
+.nl-btn-case:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.nl-btn-case:hover .nl-btn-case-arrow {
+    transform: translateX(4px);
+}
+
+.nl-case-actions .nl-link-arrow {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin: 0;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.nl-case-actions .nl-link-arrow .arrow {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+/* 5. Slide-Over Case Study Drawer */
+body.is-drawer-open {
+    overflow: hidden;
+}
+
+.nl-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 24, 28, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 320ms var(--ease-out-soft), visibility 320ms;
+}
+
+.nl-drawer-backdrop.is-open {
     opacity: 1;
     visibility: visible;
-    pointer-events: auto;
 }
 
-.nl-close-case-btn {
-    position: fixed; /* Pinned to viewport */
-    top: 2rem;
-    right: 2rem;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--color-border);
+.nl-case-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(680px, 100vw);
     background-color: var(--color-bg-alt);
-    color: var(--color-text-main);
+    z-index: 9999;
     display: flex;
+    flex-direction: column;
+    box-shadow: -24px 0 80px rgba(0, 0, 0, 0.2);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms;
+}
+
+.nl-case-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.nl-drawer-header {
+    padding: 1.15rem 2rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.08);
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.nl-drawer-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.nl-drawer-cat {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nl-drawer-close {
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    font-size: 1.45rem;
+    line-height: 1;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 1.5rem;
-    line-height: 1;
-    z-index: 10100;
-    transition: all var(--transition-fast);
-    touch-action: manipulation;
+    flex-shrink: 0;
+    transition: all 220ms var(--ease-out-soft);
 }
 
-.nl-close-case-btn:hover {
-    background-color: var(--color-primary);
+.nl-drawer-close:hover {
+    background-color: var(--color-text-main);
+    border-color: var(--color-text-main);
     color: var(--color-text-light);
-    border-color: var(--color-primary);
     transform: rotate(90deg);
 }
 
-.nl-case-scroll {
+.nl-drawer-scroll {
+    flex: 1;
     overflow-y: auto;
-    height: 100%;
+    overscroll-behavior: contain;
+    padding: 2rem 2.25rem 2.5rem;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-border) transparent;
-    padding: var(--space-5xl) var(--space-xl); /* Generous top padding */
+    scrollbar-color: rgba(31, 35, 40, 0.2) transparent;
 }
 
-.nl-case-body {
-    max-width: 65ch;
-    margin: 0 auto;
+.nl-drawer-hero {
+    margin-bottom: 2rem;
 }
 
-.nl-case-body h4 {
-    font-size: var(--fs-xs);
+.nl-drawer-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    line-height: 1.15;
+    color: var(--color-text-main);
+    margin-bottom: 1.35rem;
+}
+
+.nl-drawer-preview {
+    border: 1px solid rgba(31, 35, 40, 0.11);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--color-bg-main);
+    box-shadow: 0 14px 36px rgba(31, 35, 40, 0.07);
+}
+
+.nl-drawer-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.nl-drawer-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* Structured Case Study Narrative inside Drawer */
+.nl-drawer-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.nl-case-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--color-bg-main);
+    border: 1px solid rgba(31, 35, 40, 0.09);
+    border-radius: 12px;
+}
+
+.nl-case-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.nl-case-meta-label {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--color-primary);
-    margin-bottom: var(--space-md);
-    margin-top: var(--space-xl);
+    letter-spacing: 0.14em;
+    color: var(--color-text-muted);
 }
 
-.nl-case-body h4:first-child {
-    margin-top: 0;
-}
-
-.nl-case-body p {
-    font-size: var(--fs-lg); /* Premium reading size */
+.nl-case-meta-val {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
     color: var(--color-text-main);
-    line-height: 1.8;
-    margin-bottom: var(--space-lg);
 }
 
-/* Footer & Next Button */
-.nl-case-footer {
-    border-top: 1px solid var(--color-border);
-    margin-top: var(--space-3xl);
-    padding-top: var(--space-2xl);
-    display: flex;
-    justify-content: center;
-    padding-bottom: var(--space-4xl);
+.nl-drawer-body .nl-case-section {
+    padding: 1.35rem 0;
+    border-top: 1px solid rgba(31, 35, 40, 0.08);
 }
 
-.nl-next-case-btn {
-    min-width: 300px;
-    padding: 1.25rem 3rem;
-    font-weight: 700;
-}
-
-/* Mobile Adjustments */
-@media (max-width: 992px) {
-    .nl-case-scroll {
-        padding: var(--space-4xl) var(--space-lg);
-    }
-    
-    .nl-case-body p {
-        font-size: var(--fs-md);
-    }
-
-    .nl-close-case-btn {
-        position: fixed;
-        top: 1rem;
-        right: 1rem;
-        width: 40px;
-        height: 40px;
-    }
-}
-
-/* Class to block background scrolling - applied via JS */
-body.is-reading-case {
-    overflow: hidden !important;
-}
-
-/* Hide Overlay Button when reading */
-.nl-deck-card.is-reading .nl-case-overlay-btn {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Mobile Case Study Button - Adjusted for better spacing */
-.nl-mobile-case-btn {
-    display: none; 
-    background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    padding: 1rem 1.5rem;
+.nl-drawer-body .nl-case-section h4 {
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.15em;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.75rem;
+}
+
+.nl-drawer-body .nl-case-section h5 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text-main);
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.nl-drawer-body .nl-case-section h4 + h5 {
+    margin-top: 0.25rem;
+}
+
+.nl-drawer-body .nl-case-section p {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--color-text-main);
+    margin-bottom: 0.9rem;
+}
+
+.nl-drawer-body .nl-case-section p:last-child {
+    margin-bottom: 0;
+}
+
+.nl-drawer-body .nl-case-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.nl-drawer-body .nl-case-bullets:last-child {
+    margin-bottom: 0;
+}
+
+.nl-drawer-body .nl-case-bullets li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--color-text-main);
+}
+
+.nl-drawer-body .nl-case-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+
+/* Highlight Outcome / Results Block */
+.nl-drawer-body .nl-case-section--highlight {
+    background-color: #f4faf6;
+    border-top: none;
+    border-left: 3px solid var(--color-primary);
+    border-radius: 0 10px 10px 0;
+    padding: 1.35rem 1.4rem;
+    margin: 0.5rem 0;
+}
+
+.nl-drawer-footer {
+    padding: 1.1rem 2rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.08);
+    background-color: var(--color-bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.nl-drawer-footer .nl-link-arrow {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    margin: 0;
+    font-size: var(--fs-xs);
+    line-height: 1;
+    letter-spacing: 0.1em;
+}
+
+.nl-drawer-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nl-drawer-nav-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.14);
+    border-radius: 100px;
+    padding: 0 1.15rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--color-text-main);
     cursor: pointer;
-    margin-bottom: var(--space-md);
-    transition: all var(--transition-standard);
-    border-radius: var(--border-radius-sm);
-    touch-action: manipulation;
+    transition: all var(--transition-fast);
 }
 
-.nl-mobile-case-btn:hover {
-    background-color: var(--color-primary);
+.nl-drawer-nav-btn:hover:not(:disabled) {
+    border-color: var(--color-text-main);
+    background-color: var(--color-text-main);
     color: var(--color-text-light);
-    border-color: var(--color-primary);
 }
 
-@media (max-width: 1100px) {
-    .nl-mobile-case-btn {
-        display: block;
-        width: 100%;
-        text-align: center;
+.nl-drawer-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.nl-drawer-nav-btn--next {
+    background-color: var(--color-text-main);
+    border-color: var(--color-text-main);
+    color: var(--color-text-light);
+}
+
+.nl-drawer-nav-btn--next:hover:not(:disabled) {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* 6. Responsive Breakpoints */
+@media (max-width: 960px) {
+    .nl-case-row {
+        grid-template-columns: 1fr;
+        gap: 1.85rem;
+        padding: 2.75rem 0;
     }
 
-    .nl-deck-content .nl-link-arrow {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-        align-items: center;
-        background: none;
-        border: 1px solid var(--color-border);
-        padding: 1rem 1.5rem;
-        font-family: var(--font-body);
-        font-size: var(--fs-xs);
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: var(--color-text-main);
-        text-decoration: none;
-        margin-top: 0;
-        transition: all var(--transition-standard);
-        box-sizing: border-box;
-        border-radius: var(--border-radius-sm);
-    }
-
-    .nl-deck-content .nl-link-arrow:hover {
-        background-color: var(--color-primary);
-        color: var(--color-text-light);
-        border-color: var(--color-primary);
-    }
-    
-    .nl-deck-content .nl-link-arrow .arrow {
-        margin-left: 8px;
-    }
-
-    .nl-case-overlay-btn {
+    .nl-showcase-cta-pill,
+    .nl-browser-hint {
         display: none;
     }
+}
 
-    /* Disable hover/touch effects on image */
-    .nl-deck-card:hover .nl-deck-media::after,
-    .nl-deck-card:active .nl-deck-media::after {
-        opacity: 0;
+@media (max-width: 640px) {
+    .nl-case-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
     }
 
-    .nl-deck-card:hover .nl-deck-img,
-    .nl-deck-card:active .nl-deck-img {
-        transform: none;
+    .nl-client-logo-badge {
+        width: 50px;
+        height: 50px;
+        padding: 6px;
+        left: 0.7rem;
+        bottom: 0.7rem;
+    }
+
+    .nl-case-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .nl-btn-case {
+        width: 100%;
+    }
+
+    .nl-case-actions .nl-link-arrow {
+        width: 100%;
+        justify-content: center;
+        padding: 0 1.25rem;
+        border: 1px solid rgba(31, 35, 40, 0.14);
+        border-radius: 100px;
+        background-color: var(--color-bg-alt);
+    }
+
+    .nl-drawer-header,
+    .nl-drawer-footer {
+        padding: 1rem 1.25rem;
+    }
+
+    .nl-drawer-scroll {
+        padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .nl-drawer-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nl-drawer-footer .nl-link-arrow {
+        justify-content: center;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(31, 35, 40, 0.08);
+        width: 100%;
+    }
+
+    .nl-drawer-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nl-drawer-nav-btn {
+        flex: 1;
+        text-align: center;
     }
 }
+

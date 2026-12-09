@@ -5,13 +5,12 @@
   path = "/*"
   function = "security"
 
-[[edge_functions]]
-  path = "/lead"
-  function = "lead"
+# Disabled while Contact form runs natively on Netlify Forms (re-enable if Notion /lead integration is wired up)
+# [[edge_functions]]
+#   path = "/lead"
+#   function = "lead"
 
-
-
-# 1. Page Rewrites (SPA-like or pretty URLs)
+# 1. Page Rewrites (clean extensionless URLs)
 [[redirects]]
   from = "/about"
   to = "/about.html"
@@ -30,11 +29,6 @@
 [[redirects]]
   from = "/process"
   to = "/process.html"
-  status = 200
-
-[[redirects]]
-  from = "/explore"
-  to = "/explore.html"
   status = 200
 
 [[redirects]]
@@ -62,22 +56,22 @@
   to = "/pawleys-island-web-developer.html"
   status = 200
 
-# Fallback for direct HTML access if needed, or 404
+# 404 Fallback
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/404.html"
   status = 404
 
 # 2. Security & Caching Headers
 [[headers]]
   for = "/*"
   [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-#    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; connect-src 'self' https://challenges.cloudflare.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://k.clarity.ms; frame-src 'self' https://challenges.cloudflare.com;"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.clarity.ms https://*.clarity.ms https://c.bing.com; connect-src 'self' https://www.clarity.ms https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self';"
 
 # Cache immutable assets (images, styles, scripts) for 1 year
 [[headers]]
@@ -86,9 +80,7 @@
     Cache-Control = "public, max-age=31536000, immutable"
     Expires = "Thu, 31 Dec 2037 23:55:55 GMT"
 
-# ASSETS: Cache for 1 year. 
-# IMPORTANT: If you change these files, you MUST bump the ?v= number in the HTML files 
-# to force visitors to download the new version (e.g., change ?v=10 to ?v=11).
+# IMPORTANT: Bump ?v=<N> in HTML files whenever /styles/* or /scripts/* change
 [[headers]]
   for = "/styles/*"
   [headers.values]
@@ -101,7 +93,7 @@
     Cache-Control = "public, max-age=31536000, immutable"
     Expires = "Thu, 31 Dec 2037 23:55:55 GMT"
 
-# Don't cache HTML files to ensure updates go live immediately
+# Don't cache HTML files so updates go live immediately
 [[headers]]
   for = "/*.html"
   [headers.values]

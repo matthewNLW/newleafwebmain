@@ -35,29 +35,9 @@ export const initAnimations = () => {
 
 /**
  * Services Interactions
- * Handles hover effects and progressive disclosure.
+ * Retained as a safe no-op export for bundle initialization.
  */
-export const initServicesInteractions = () => {
-    const serviceItems = document.querySelectorAll('.nl-service-item');
-    
-    serviceItems.forEach(item => {
-        // Toggle Active State (Progressive Disclosure)
-        item.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const isActive = item.classList.contains('is-active');
-            
-            // Close others
-            serviceItems.forEach(other => other.classList.remove('is-active'));
-            
-            // Toggle current
-            if (!isActive) {
-                item.classList.add('is-active');
-            }
-        });
-    });
-};
+export const initServicesInteractions = () => {};
 
 /**
  * Contact Form Logic
@@ -67,24 +47,72 @@ export const initContactForm = () => {
     const form = document.querySelector('.nl-contact-form');
     if (!form) return;
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button');
-        const feedback = document.querySelector('.nl-form-feedback');
-        
-        const originalText = btn.textContent;
-        btn.textContent = 'Sending...';
-        btn.disabled = true;
+    // Pre-select topic tile & pre-populate message prompt if visitor arrived via an offer link (?offer=...)
+    const messageInput = form.querySelector('#message');
+    const websiteInput = form.querySelector('#website');
+    const websiteReqNote = form.querySelector('#website-req-note');
+    const params = new URLSearchParams(window.location.search);
+    const offer = params.get('offer');
 
-        setTimeout(() => {
-            btn.textContent = originalText;
-            btn.disabled = false;
-            form.reset();
-            
-            if (feedback) {
-                feedback.classList.add('is-visible');
+    const offerTopicMap = {
+        'free-report': 'free-report',
+        'report-card': 'free-report',
+        'starter-build': 'monthly-build',
+        'growth-build': 'monthly-build',
+        'signature-build': 'monthly-build'
+    };
+
+    if (offer && Object.hasOwn(offerTopicMap, offer)) {
+        const matchingRadio = form.querySelector(`input[name="topic"][data-topic-key="${offerTopicMap[offer]}"]`);
+        if (matchingRadio) {
+            matchingRadio.checked = true;
+        }
+    }
+
+    const offerPrompts = {
+        'free-report': "I'd like to request a Free 3-Point Website Check. Here is what I'm hoping to improve: ",
+        'report-card': "I have a question about the $99 Website & Local Search Report Card: ",
+        'starter-build': "I'm interested in the Starter Launch Site ($500/mo for 3 months). Here's a bit about my business: ",
+        'growth-build': "I'm interested in the Growth Core Build ($750/mo for 6 months). Here's what we're looking to accomplish: ",
+        'signature-build': "I'm interested in the Signature Conversion & Systems Build ($850/mo for 10 months). Here's what we're planning: "
+    };
+
+    if (messageInput && !messageInput.value && offer && Object.hasOwn(offerPrompts, offer)) {
+        messageInput.value = offerPrompts[offer];
+    }
+
+    // Make Current Website URL required whenever Free 3-Point Check is selected
+    const topicRadios = form.querySelectorAll('input[name="topic"]');
+    const syncUrlRequirement = () => {
+        if (!websiteInput) return;
+        const selected = form.querySelector('input[name="topic"]:checked');
+        const isFreeCheck = selected?.dataset.topicKey === 'free-report';
+
+        websiteInput.required = isFreeCheck;
+        if (isFreeCheck) {
+            websiteInput.setAttribute('aria-required', 'true');
+            websiteInput.placeholder = 'yourdomain.com (required)';
+            if (websiteReqNote) {
+                websiteReqNote.textContent = '(required)';
+                websiteReqNote.classList.add('is-required');
             }
-        }, 1500);
+        } else {
+            websiteInput.removeAttribute('aria-required');
+            websiteInput.placeholder = 'yourdomain.com';
+            if (websiteReqNote) {
+                websiteReqNote.textContent = '(optional)';
+                websiteReqNote.classList.remove('is-required');
+            }
+        }
+    };
+    topicRadios.forEach(radio => radio.addEventListener('change', syncUrlRequirement));
+    syncUrlRequirement();
+
+    form.addEventListener('submit', () => {
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+            btn.textContent = 'Sending...';
+        }
     });
 };
 

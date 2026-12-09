@@ -1,11 +1,11 @@
 /* 
    About Page Styles - New Leaf
-   Focus: Narrative flow, Value propositions, and Regional identity
+   Focus: Left-Aligned Founder Narrative, Agency Contrast Ledger & Pawleys Island Roots
 */
 
-/* 1. Page Intro */
+/* 1. Shared Page Intro (also used by legal/local pages) */
 .nl-page-intro {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../assets/img/hero_about.webp');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)), url('/assets/img/hero_about.webp');
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--color-border);
@@ -18,167 +18,240 @@
     color: var(--color-text-light);
 }
 
-/* 2. Story Section (Redesign - Text Only) */
-.nl-story-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
+/* 2. Section 1: Founder Story & Client Workshop Photo Split */
+.nl-about-story-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
 }
 
-.nl-story-header {
-    margin-bottom: var(--space-xl);
-}
-
-.nl-story-header h2 {
-    font-size: var(--fs-4xl); /* Large, impactful heading */
-    margin: 0;
-    line-height: 1;
-}
-
-.nl-story-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    font-family: var(--font-body); 
-    /* Slightly increased font size could work here, but base is fine for long form */
-}
-
-.nl-story-content p {
-    font-size: var(--fs-lg); /* Slightly larger for narrative */
-    line-height: 1.6;
-    color: var(--color-text-muted);
-}
-
-.nl-story-content strong {
-    color: var(--color-text-main);
-    font-weight: 600;
-}
-
-/* 3. Values Grid */
-.nl-values-grid {
+.nl-about-story-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-2xl) var(--space-xl);
-    margin-top: var(--space-xl);
-}
-
-.nl-value-item {
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--space-md);
-    position: relative;
-    transition: transform var(--transition-standard);
-}
-
-.nl-value-label {
-    display: flex;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
     align-items: center;
-    gap: var(--space-xs);
+}
+
+.nl-about-story-copy h2,
+.nl-about-roots-copy h2 {
     font-family: var(--font-heading);
-    font-size: var(--fs-xl);
-    font-weight: 700;
-    margin-bottom: var(--space-xs);
-    color: var(--color-primary);
-    transition: transform var(--transition-fast);
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 1.2rem;
 }
 
-.nl-value-item::before {
-    content: "";
-    position: absolute;
-    left: -12px;
-    top: calc(var(--space-md) + 12px);
-    width: 6px;
-    height: 6px;
-    background-color: var(--color-primary);
-    border-radius: 50%;
-    opacity: 0;
-    transform: scale(0);
-    transition: opacity var(--transition-fast), transform var(--transition-fast);
+.nl-about-lead {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--color-text-main);
+    margin-bottom: 1.15rem;
 }
 
-.nl-value-item:hover::before,
-.nl-value-item:focus-within::before {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.nl-value-item:hover .nl-value-label,
-.nl-value-item:focus-within .nl-value-label {
-    transform: translateX(4px);
-}
-
-.nl-value-item p {
+.nl-about-story-copy p:not(.nl-about-lead),
+.nl-about-roots-copy p {
+    font-size: 1.02rem;
+    line-height: 1.7;
     color: var(--color-text-muted);
-    font-size: var(--fs-base);
-    max-width: 35ch;
+    margin-bottom: 1.15rem;
 }
 
-/* 4. Regional Focus */
-.nl-regional-focus {
+.nl-about-story-links {
+    margin-top: 1.5rem;
+}
+
+/* Architectural Photo Card */
+.nl-about-photo-card {
+    margin: 0;
+    background-color: var(--color-bg-alt);
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(31, 35, 40, 0.06);
+}
+
+.nl-about-photo-wrap {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.nl-about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+}
+
+.nl-about-photo-caption {
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid rgba(31, 35, 40, 0.08);
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--color-text-muted);
+}
+
+/* 3. Section 2: Agency Contrast Ledger */
+.nl-about-contrast-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-alt);
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
 }
 
-.nl-regional-visual {
-    height: 100%;
-    min-height: 400px; /* Ensure visibility */
-    border-radius: var(--border-radius);
-    overflow: hidden;
+.nl-about-section-head {
+    max-width: 660px;
+    margin-bottom: clamp(2.25rem, 4vw, 3rem);
 }
 
-.nl-regional-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+.nl-about-section-head h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 1.14;
+    color: var(--color-text-main);
+    margin-bottom: 0.75rem;
 }
 
-/* Responsive Scaling */
-@media (max-width: 992px) {
-    .nl-values-grid {
+.nl-about-section-head p {
+    font-size: 1.06rem;
+    line-height: 1.66;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-about-contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+.nl-contrast-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(31, 35, 40, 0.12);
+    border-radius: 6px;
+    padding: clamp(1.85rem, 3vw, 2.35rem);
+}
+
+.nl-contrast-card--traditional {
+    background-color: var(--color-bg-main);
+}
+
+.nl-contrast-card--newleaf {
+    background-color: var(--color-bg-alt);
+    border-top: 3px solid var(--color-primary);
+    box-shadow: 0 16px 40px rgba(31, 35, 40, 0.045);
+}
+
+.nl-contrast-head {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.1);
+}
+
+.nl-contrast-head h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.42rem, 2.05vw, 1.7rem);
+    line-height: 1.22;
+    color: var(--color-text-main);
+    margin-bottom: 0.45rem;
+}
+
+.nl-contrast-card--traditional .nl-contrast-head h3 {
+    color: rgba(31, 35, 40, 0.82);
+}
+
+.nl-contrast-head p {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.nl-contrast-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.nl-contrast-list li {
+    position: relative;
+    padding-left: 1.45rem;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--color-text-muted);
+}
+
+.nl-contrast-list--muted li strong {
+    color: rgba(31, 35, 40, 0.84);
+}
+
+.nl-contrast-list--accent li strong {
+    color: var(--color-text-main);
+}
+
+.nl-contrast-list--muted li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 8px;
+    height: 2px;
+    background-color: rgba(31, 35, 40, 0.28);
+}
+
+.nl-contrast-list--accent li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 8px;
+    height: 2px;
+    background-color: var(--color-primary-dark);
+}
+
+/* 4. Section 3: Regional Roots & Track Record */
+.nl-about-roots-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-bg-main);
+}
+
+.nl-about-roots-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.nl-about-roots-section .nl-about-photo {
+    object-position: center center;
+}
+
+/* 5. Responsive Breakpoints */
+@media (max-width: 920px) {
+    .nl-about-story-grid,
+    .nl-about-roots-grid {
         grid-template-columns: 1fr;
-        gap: var(--space-lg);
+        gap: 2rem;
     }
 
-    .nl-regional-visual {
-        min-height: 300px;
+    /* Keep text first and photo second on mobile for natural reading order */
+    .nl-about-roots-section .nl-about-photo-card {
+        order: 2;
+    }
+
+    .nl-about-roots-copy {
+        order: 1;
     }
 }
 
-@media (max-width: 768px) {
-    .nl-story-layout {
-        text-align: center;
-        align-items: center;
-    }
-
-    .nl-story-header h2 {
-        font-size: var(--fs-3xl);
-    }
-
-    .nl-story-content p {
-        font-size: var(--fs-base);
-    }
-
-    .nl-value-label {
-        font-size: var(--fs-lg);
-    }
-
-    .nl-value-item p {
-        max-width: none;
-    }
-
-    .nl-value-item::before {
-        display: none; /* Hide decorative dot on mobile */
-    }
-
-    .nl-regional-visual {
-        min-height: 250px;
-        margin-bottom: var(--space-lg);
-    }
-
-    .nl-grid-split {
-        gap: var(--space-lg);
+@media (max-width: 820px) {
+    .nl-about-contrast-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
     }
 }

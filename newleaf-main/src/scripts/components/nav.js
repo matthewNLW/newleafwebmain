@@ -58,11 +58,17 @@ export function initNav() {
     handleScroll(); // Check on init
 
     // Handle Active Link State based on URL
+    const normalizePath = (rawPath) => {
+        if (!rawPath) return '/';
+        const clean = rawPath.split('?')[0].split('#')[0].replace(/\.html$/i, '').replace(/^\/+|\/+$/g, '');
+        return (!clean || clean.toLowerCase() === 'index') ? '/' : `/${clean.toLowerCase()}`;
+    };
+
     const updateActiveLink = () => {
-        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        const currentPath = normalizePath(window.location.pathname);
         
         navLinks.forEach(link => {
-            const linkPath = link.getAttribute('href');
+            const linkPath = normalizePath(link.getAttribute('href'));
             if (linkPath === currentPath) {
                 link.classList.add('is-active');
                 link.setAttribute('aria-current', 'page');

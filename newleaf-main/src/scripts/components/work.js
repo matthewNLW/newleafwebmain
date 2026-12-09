@@ -1,109 +1,197 @@
-
 /**
  * Work Page Interactions
- * Handles the "Reading Mode" state for case study cards.
+ * Handles the slide-over Project Details Drawer and keyboard navigation.
  */
 
 export function initWorkInteractions() {
-    console.log('Work interactions initializing v40...');
-    const cards = document.querySelectorAll('.nl-deck-card');
-    const viewButtons = document.querySelectorAll('.nl-case-overlay-btn, .nl-mobile-case-btn');
-    const closeButtons = document.querySelectorAll('.nl-close-case-btn');
-    const nextButtons = document.querySelectorAll('.nl-next-case-btn');
+    const rows = Array.from(document.querySelectorAll('.nl-case-row'));
+    const drawer = document.getElementById('nl-case-drawer');
+    const backdrop = document.getElementById('nl-case-backdrop');
 
-    if (viewButtons.length === 0) {
-        console.warn('Work Interaction Error: No view buttons found.');
+    if (rows.length === 0 || !drawer || !backdrop) {
         return;
     }
 
-    console.log(`Found ${viewButtons.length} case study buttons.`);
+    const closeBtn = document.getElementById('nl-drawer-close');
+    const scrollArea = document.getElementById('nl-drawer-scroll');
+    const stepEl = document.getElementById('nl-drawer-step');
+    const catEl = document.getElementById('nl-drawer-cat');
+    const titleEl = document.getElementById('nl-drawer-title');
+    const domainEl = document.getElementById('nl-drawer-domain');
+    const imgEl = document.getElementById('nl-drawer-img');
+    const logoWrapEl = document.getElementById('nl-drawer-logo-wrap');
+    const logoEl = document.getElementById('nl-drawer-logo');
+    const bodyEl = document.getElementById('nl-drawer-body');
+    const liveLinkEl = document.getElementById('nl-drawer-live');
+    const prevBtn = document.getElementById('nl-drawer-prev');
+    const nextBtn = document.getElementById('nl-drawer-next');
 
-    // Specialized touch diagnostic
-    viewButtons.forEach(btn => {
-        btn.addEventListener('touchstart', () => {
-             console.log('Mobile TouchStart detected on button:', btn.textContent);
-        }, { passive: true });
-    });
+    let activeRow = null;
+    let lastFocusedEl = null;
 
-    function openCase(card) {
-        if (!card) {
-            console.error('Work Interaction Error: Could not find card to open.');
-            return;
-        }
-        const title = card.querySelector('.nl-deck-title')?.textContent;
-        console.log('--- Case Study Triggered ---');
-        console.log('Project:', title);
-        
-        // Lock body scroll
-        document.body.classList.add('is-reading-case');
-        console.log('Body class added: is-reading-case');
-        
-        // Reset internal scroll position
-        const scrollContainer = card.querySelector('.nl-case-scroll');
-        if (scrollContainer) {
-            scrollContainer.scrollTop = 0;
-            console.log('Scroll position reset.');
-        }
-        
-        card.classList.add('is-reading');
-        console.log('Card class added: is-reading');
-        console.log('---------------------------');
+    function padTwo(num) {
+        return String(num).padStart(2, '0');
     }
 
+    function populateDrawer(row) {
+        if (!row) return;
+        activeRow = row;
 
-    function closeCase(card) {
-        if (!card) return;
-        
-        card.classList.remove('is-reading');
-        document.body.classList.remove('is-reading-case');
-        
-        // Scroll back to card top for context
-        const cardTop = card.getBoundingClientRect().top + window.pageYOffset - 90;
-        window.scrollTo({ top: cardTop, behavior: 'smooth' });
-    }
+        const pos = Math.max(0, rows.indexOf(row));
+        const total = rows.length;
 
-    // Event: View Case Study
-    viewButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const card = btn.closest('.nl-deck-card');
-            openCase(card);
-        });
-    });
+        const title = row.querySelector('.nl-case-title')?.textContent?.trim() || 'Project Overview';
+        const cat = row.querySelector('.nl-case-cat')?.textContent?.trim() || '';
+        const year = row.querySelector('.nl-case-year')?.textContent?.trim() || '';
+        const shotImg = row.querySelector('.nl-showcase-shot');
+        const caseData = row.querySelector('.nl-case-data');
 
-    // Event: Close Case Study
-    closeButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const card = btn.closest('.nl-deck-card');
-            closeCase(card);
-        });
-    });
+        if (stepEl) stepEl.textContent = `${padTwo(pos + 1)} / ${padTwo(total)}`;
+        if (catEl) catEl.textContent = [cat, year].filter(Boolean).join(' · ');
+        if (titleEl) titleEl.textContent = title;
 
-    // Event: Next Case Study
-    nextButtons.forEach((btn, index) => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const currentCard = btn.closest('.nl-deck-card');
-            const currentIndex = Array.from(cards).indexOf(currentCard);
-            const nextCard = cards[currentIndex + 1];
+        if (domainEl) {
+            domainEl.textContent = row.dataset.domain || '';
+        }
 
-            if (nextCard) {
-                // Close current view
-                currentCard.classList.remove('is-reading');
-                document.body.classList.remove('is-reading-case');
-                
-                // Scroll to the next card's preview location
-                const nextTop = nextCard.getBoundingClientRect().top + window.pageYOffset - 120;
-                window.scrollTo({ top: nextTop, behavior: 'smooth' });
+        if (imgEl) {
+            imgEl.src = row.dataset.screenshot || shotImg?.getAttribute('src') || '';
+            imgEl.alt = shotImg?.getAttribute('alt') || `${title} landing page`;
+        }
+
+        if (logoWrapEl && logoEl) {
+            const logoSrc = row.dataset.logo || '';
+            if (logoSrc) {
+                logoEl.src = logoSrc;
+                logoEl.alt = '';
+                logoWrapEl.hidden = false;
             } else {
-                // No more cards, just close and stay at bottom
-                closeCase(currentCard);
+                logoWrapEl.hidden = true;
+            }
+        }
+
+        if (bodyEl && caseData) {
+            bodyEl.innerHTML = caseData.innerHTML;
+        }
+
+        if (liveLinkEl) {
+            liveLinkEl.href = row.dataset.liveUrl || '#';
+        }
+
+        if (prevBtn) {
+            prevBtn.disabled = pos <= 0;
+        }
+
+        if (nextBtn) {
+            const nextRow = rows[pos + 1];
+            if (nextRow) {
+                nextBtn.textContent = 'Next Project →';
+                nextBtn.dataset.action = 'next';
+            } else {
+                nextBtn.textContent = 'Explore Our Process →';
+                nextBtn.dataset.action = 'process';
+            }
+        }
+
+        if (scrollArea) {
+            scrollArea.scrollTop = 0;
+        }
+    }
+
+    function openDrawer(row, triggerEl) {
+        if (!row) return;
+        lastFocusedEl = triggerEl || document.activeElement;
+        populateDrawer(row);
+
+        document.body.classList.add('is-drawer-open');
+        backdrop.classList.add('is-open');
+        drawer.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        backdrop.setAttribute('aria-hidden', 'false');
+
+        if (closeBtn) {
+            setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+        }
+    }
+
+    function closeDrawer() {
+        if (!drawer.classList.contains('is-open')) return;
+
+        drawer.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        document.body.classList.remove('is-drawer-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        backdrop.setAttribute('aria-hidden', 'true');
+
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus({ preventScroll: true });
+        }
+    }
+
+    rows.forEach((row) => {
+        const btn = row.querySelector('.nl-open-drawer-btn');
+        const frame = row.querySelector('.nl-open-drawer-trigger');
+
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openDrawer(row, btn);
+            });
+        }
+
+        if (frame) {
+            frame.addEventListener('click', (e) => {
+                e.preventDefault();
+                openDrawer(row, frame);
+            });
+
+            frame.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openDrawer(row, frame);
+                }
+            });
+        }
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeDrawer);
+    }
+
+    backdrop.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (e) => {
+        if (!drawer.classList.contains('is-open')) return;
+
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeDrawer();
+        } else if (e.key === 'ArrowLeft') {
+            const pos = rows.indexOf(activeRow);
+            if (pos > 0) populateDrawer(rows[pos - 1]);
+        } else if (e.key === 'ArrowRight') {
+            const pos = rows.indexOf(activeRow);
+            if (pos >= 0 && pos < rows.length - 1) populateDrawer(rows[pos + 1]);
+        }
+    });
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            const pos = rows.indexOf(activeRow);
+            if (pos > 0) populateDrawer(rows[pos - 1]);
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            if (nextBtn.dataset.action === 'process') {
+                window.location.href = '/process';
+                return;
+            }
+            const pos = rows.indexOf(activeRow);
+            if (pos >= 0 && pos < rows.length - 1) {
+                populateDrawer(rows[pos + 1]);
             }
         });
-    });
+    }
 }
-
-
-

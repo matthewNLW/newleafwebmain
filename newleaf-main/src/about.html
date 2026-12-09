@@ -5,18 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Primary SEO -->
-    <title>About New Leaf | Web Developer Pawleys Island, SC</title>
-    <meta name="description" content="Meet the team at New Leaf, a local Pawleys Island web development studio. We build custom websites and digital tools for businesses in Murrells Inlet and Georgetown County.">
-    <meta name="keywords" content="About New Leaf, Matthew New Leaf, Web Developer Pawleys Island, Local Web Design Agency SC">
-    <link rel="canonical" href="https://www.newleafweb.com/about">
+    <title>About New Leaf Web Development | Pawleys Island, SC</title>
+    <meta name="description" content="Learn why established businesses switch to New Leaf Web Development in Pawleys Island, SC for 1-on-1 custom code, monthly payment plans, and ongoing care.">
+    <meta name="keywords" content="About New Leaf, Matthew New Leaf, Web Developer Pawleys Island, Custom Web Design Georgetown County SC">
+    <link rel="canonical" href="https://newleafweb.com/about">
     <meta name="robots" content="index,follow">
 
     <!-- Social / Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.newleafweb.com/about">
-    <meta property="og:title" content="About New Leaf | Web Developer in Pawleys Island, SC">
-    <meta property="og:description" content="The story behind New Leaf: A boutique agency rooted in Pawleys Island, SC, dedicated to strategic growth and premium digital execution.">
-    <meta property="og:image" content="https://www.newleafweb.com/assets/img/pawleys-island-beaches.webp">
+    <meta property="og:url" content="https://newleafweb.com/about">
+    <meta property="og:title" content="About New Leaf | Direct Expertise, Without the Agency Runaround">
+    <meta property="og:description" content="Custom websites, predictable monthly build plans, and direct 1-on-1 execution rooted in Pawleys Island, SC.">
+    <meta property="og:image" content="https://newleafweb.com/assets/img/pawleys-island-beaches.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About New Leaf Web Development | Pawleys Island, SC">
+    <meta name="twitter:description" content="Custom websites, predictable monthly build plans, and direct 1-on-1 execution rooted in Pawleys Island, SC.">
+    <meta name="twitter:image" content="https://newleafweb.com/assets/img/pawleys-island-beaches.webp">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,16 +28,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     
     <!-- Styles -->
-    <link rel="stylesheet" href="styles/bundle.css?v=75">
+    <link rel="stylesheet" href="/styles/bundle.css?v=116">
     
     <!-- Preload LCP Image -->
-    <link rel="preload" as="image" href="assets/img/hero_about.webp">
+    <link rel="preload" as="image" href="/assets/img/hero_about.webp">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="icon" type="image/png" href="/assets/img/logo.png">
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://newleafweb.com/" },
+            { "@type": "ListItem", "position": 2, "name": "About", "item": "https://newleafweb.com/about" }
+          ]
+        },
+        {
+          "@type": "AboutPage",
+          "name": "About New Leaf Web Development",
+          "url": "https://newleafweb.com/about",
+          "about": { "@id": "https://newleafweb.com/#organization" }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
-
 
     <header class="nl-header header-light" id="header">
         <div class="nl-container">
@@ -56,69 +81,113 @@
     </header>
 
     <main class="nl-main" id="main">
+        <!-- Hero -->
         <section class="nl-section nl-page-intro">
             <div class="nl-container">
-                <header class="nl-section-header">
-                    <span class="nl-eyebrow hero-reveal">The Agency</span>
-                    <h1 class="hero-reveal">Bridging the gap <br>from Concept to Launch.</h1>
-                    <p class="nl-intro-text hero-reveal delay-1">I specialize in creating modern, responsive websites and UI/UX designs that help businesses grow in the digital world.</p>
+                <header class="nl-section-header hero-reveal">
+                    <h1>Direct Expertise. <br>Built to Last.</h1>
+                    <p class="nl-intro-text" style="max-width: 700px;">Custom websites, conversion architecture, and dependable digital systems for established businesses and local organizations across South Carolina and beyond.</p>
                 </header>
             </div>
         </section>
 
-        <!-- About Content -->
-        <section class="nl-section">
+        <!-- Section 1: Founder & Studio Story + Real Client Session Photo -->
+        <section class="nl-about-story-section" aria-labelledby="story-heading">
             <div class="nl-container">
-                <div class="nl-story-layout">
-                    <div class="nl-story-header">
-                        <h2>Dedicated to Your Growth</h2>
+                <div class="nl-about-story-grid">
+                    <div class="nl-about-story-copy">
+                        <h2 id="story-heading">Direct Execution, Without the Agency Runaround</h2>
+                        <p class="nl-about-lead">Most established companies eventually reach a point where their reputation offline is far stronger than how they show up online. New Leaf Web Development exists to close that gap, replacing dated sites and clunky intake flows with fast, dependable websites built around how your customers actually decide to call, book, or request a quote.</p>
+                        <p>I started New Leaf in Pawleys Island to give business owners and organizations a clear alternative between fragile DIY page builders and oversized agency retainers. When we work together, you collaborate directly with me from kickoff through launch. Decisions move faster, nothing gets lost in translation, and you always have a direct line to the person engineering and looking after your site.</p>
+                        <div class="nl-about-story-links">
+                            <a href="/process" class="nl-inline-cta">See our 4-step build process <span aria-hidden="true">&rarr;</span></a>
+                        </div>
                     </div>
-                    <article class="nl-story-content reveal">
-                        <p>New Leaf Web Development was started to help business owners navigate the digital world with ease. Many companies find themselves overwhelmed by the technical side of running a website. We bridge that gap by providing clear solutions that prioritize your business goals over complex code.</p>
-                        
-                        <h3 style="margin-top: 2rem;">A Personal Approach</h3>
-                        <p>As a solo founder, I work directly with every client to ensure their vision is realized. This structure allows for a more focused partnership where your needs are heard and addressed quickly. You will always have a direct line to the person building and managing your systems.</p>
-                        
-                        <h3 style="margin-top: 2rem;">Our Commitment</h3>
-                        <p>We believe that technology should be a tool that makes your life easier. Our mission is to build reliable environments that allow you to scale your operations without hitting technical roadblocks. We stand by the quality of our work and the success of the businesses we support.</p>
+
+                    <figure class="nl-about-photo-card">
+                        <div class="nl-about-photo-wrap">
+                            <img src="/assets/img/team-meeting.webp" alt="Matthew leading an in-person client strategy and website training session" class="nl-about-photo" width="1024" height="682">
+                        </div>
+                        <figcaption class="nl-about-photo-caption">Working side by side with local clients during an in-person strategy and training session.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Traditional Agencies & DIY Builders vs. Working With New Leaf -->
+        <section class="nl-about-contrast-section" aria-labelledby="contrast-heading">
+            <div class="nl-container">
+                <header class="nl-about-section-head">
+                    <h2 id="contrast-heading">Why Businesses Switch to New Leaf</h2>
+                    <p>A straightforward comparison of how working directly with a dedicated developer stacks up against traditional agency handoffs and off-the-shelf templates.</p>
+                </header>
+
+                <div class="nl-about-contrast-grid">
+                    <!-- Left: Traditional Agencies & DIY Builders -->
+                    <article class="nl-contrast-card nl-contrast-card--traditional">
+                        <div class="nl-contrast-head">
+                            <h3>Traditional Agencies &amp; DIY Builders</h3>
+                            <p>Common friction points when hiring a multi-layer shop or piecing templates together internally:</p>
+                        </div>
+                        <ul class="nl-contrast-list nl-contrast-list--muted">
+                            <li><strong>Senior sales pitch, junior handoff:</strong> You meet a partner on the intro call, then your actual build is passed down a chain of account managers and generalists.</li>
+                            <li><strong>Heavy upfront lump-sum invoices:</strong> Large retainers demand thousands upfront before a single page goes live, tying up working capital for months.</li>
+                            <li><strong>Sluggish templates &amp; fragile plugins:</strong> Bloated page builders load slowly on mobile connections, break after routine updates, and blend in with competitors.</li>
+                            <li><strong>Slow turnaround after launch day:</strong> Once the final invoice clears, getting a simple service update, seasonal promo, or broken form fixed can take weeks.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Right: Working With New Leaf -->
+                    <article class="nl-contrast-card nl-contrast-card--newleaf">
+                        <div class="nl-contrast-head">
+                            <h3>Working With New Leaf</h3>
+                            <p>Direct accountability, clean custom engineering, and terms built for operating businesses:</p>
+                        </div>
+                        <ul class="nl-contrast-list nl-contrast-list--accent">
+                            <li><strong>Direct 1-on-1 collaboration with Matthew:</strong> You speak directly with the person planning, writing, coding, and launching your website from day one.</li>
+                            <li><strong>Predictable monthly plans that protect cash flow:</strong> Launch fast and pay over time on clear monthly terms, or save with a pay-in-full discount.</li>
+                            <li><strong>Fast, custom-coded conversion architecture:</strong> Mobile-first code built from the ground up for speed, local search visibility, and clean lead routing.</li>
+                            <li><strong>Dependable post-launch hosting &amp; care:</strong> Managed edge hosting, automated backups, uptime monitoring, and direct email access whenever your business grows.</li>
+                        </ul>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Collaboration Section -->
-        <section class="nl-section nl-bg-alt nl-regional-focus">
+        <!-- Section 3: Regional Roots & Track Record -->
+        <section class="nl-about-roots-section" aria-labelledby="roots-heading">
             <div class="nl-container">
-                <div class="nl-grid-split" style="align-items: center;">
-                    <div class="nl-regional-content reveal">
-                        <span class="nl-eyebrow">Collaboration</span>
-                        <h2>Working side by side with our clients.</h2>
-                        <p style="margin-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--fs-lg);">
-                            We believe the best digital products are built through close collaboration. Whether we are mapping out project requirements, conducting training sessions, or refining user experiences, we work directly with your team to align every detail with your business objectives.
-                        </p>
-                        <p style="margin-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--fs-lg);">
-                            By bridging the gap between design, strategy, and execution, we help local businesses transform their ideas into functional, high performing websites.
-                        </p>
-                    </div>
-                    <div class="nl-regional-visual reveal">
-                        <img src="assets/img/team-meeting.webp" alt="Collaboration session at New Leaf" class="nl-regional-img" loading="lazy">
+                <div class="nl-about-roots-grid">
+                    <figure class="nl-about-photo-card">
+                        <div class="nl-about-photo-wrap">
+                            <img src="/assets/img/pawleys-island-beaches.webp" alt="Sunrise at the Pawleys Island pier on South Carolina's Hammock Coast" class="nl-about-photo" loading="lazy" width="750" height="499">
+                        </div>
+                        <figcaption class="nl-about-photo-caption">Based in Pawleys Island on South Carolina's Hammock Coast, partnering locally and nationwide.</figcaption>
+                    </figure>
+
+                    <div class="nl-about-roots-copy">
+                        <h2 id="roots-heading">Rooted in Pawleys Island, Partnering Nationwide</h2>
+                        <p>Being based in Georgetown County means understanding how real regional businesses earn trust. Word of mouth brings people to your name, and your website often decides whether they pick up the phone or keep searching.</p>
+                        <p>From local contractors, wellness studios, and hospitality brands across the Grand Strand to county-wide public information initiatives and remote clients nationwide, every build receives the same standard of speed, clarity, and follow-through.</p>
+                        <div class="nl-about-story-links">
+                            <a href="/work" class="nl-inline-cta">Explore recent client projects <span aria-hidden="true">&rarr;</span></a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Final CTA -->
         <!-- High Impact Footer CTA -->
         <section class="nl-footer-cta">
             <div class="nl-container">
                 <div class="nl-footer-cta-grid">
                     <div class="nl-cta-content">
-                        <h2>Let's build your next chapter.</h2>
-                        <p>Based in Pawleys Island, working with ambitious brands locally and nationwide. We are ready to be your long term partner.</p>
+                        <h2>Ready to upgrade how your business shows up online?</h2>
+                        <p>Book a quick 15-minute call with Matthew to talk through your goals, timeline, and which build plan fits best.</p>
                     </div>
                     <div class="nl-footer-cta-actions">
-                        <a href="/contact" class="nl-btn nl-btn--primary">Let's Discuss Your Goals</a>
-                        <a href="/services" class="nl-btn nl-btn--secondary">Our Services</a>
+                        <a href="/contact" class="nl-btn nl-btn--primary">Book a Call</a>
+                        <a href="/services" class="nl-btn nl-btn--secondary">Services &amp; Pricing</a>
                     </div>
                 </div>
             </div>
@@ -130,27 +199,40 @@
             <div class="nl-footer-grid">
                 <!-- Column 1: Brand -->
                 <div class="nl-footer-col">
-                    <a href="/" class="nl-logo">New Leaf Web Development</a>
-                    <p style="color: var(--color-text-muted); font-size: var(--fs-sm); max-width: 30ch;">
-                        Strategic design and development built for small businesses looking to grow.
+                    <a href="/" class="nl-logo nl-footer-brand">
+                        <img src="/assets/img/leaf-mark.webp" alt="" class="nl-footer-mark" width="18" height="27">
+                        <span>New Leaf Web Development</span>
+                    </a>
+                    <p style="color: var(--color-text-muted); font-size: var(--fs-sm); max-width: 32ch;">
+                        Custom websites and digital systems for established businesses and local organizations.
                     </p>
                 </div>
 
-                <!-- Column 2: Navigate -->
+                <!-- Column 2: Services -->
                 <div class="nl-footer-col">
-                    <h4>Navigate</h4>
-                    <a href="/services" class="nl-footer-link">Services</a>
-                    <a href="/work" class="nl-footer-link">Work</a>
-                    <a href="/process" class="nl-footer-link">Process</a>
+                    <h4>Services</h4>
+                    <a href="/services#builds" class="nl-footer-link">Website Builds</a>
+                    <a href="/services#entry-funnel" class="nl-footer-link">$99 Site Report Card</a>
+                    <a href="/services#entry-funnel" class="nl-footer-link">Free Website Report</a>
+                    <a href="/services#care" class="nl-footer-link">Hosting &amp; Care</a>
                 </div>
 
                 <!-- Column 3: Company -->
                 <div class="nl-footer-col">
                     <h4>Company</h4>
+                    <a href="/work" class="nl-footer-link">Our Work</a>
+                    <a href="/process" class="nl-footer-link">Our Process</a>
                     <a href="/about" class="nl-footer-link">About</a>
                     <a href="/contact" class="nl-footer-link">Contact</a>
                 </div>
 
+                <!-- Column 4: Get in Touch -->
+                <div class="nl-footer-col">
+                    <h4>Get in Touch</h4>
+                    <a href="mailto:matthew@newleafweb.com" class="nl-footer-link">matthew@newleafweb.com</a>
+                    <a href="tel:+18034458332" class="nl-footer-link">(803) 445-8332</a>
+                    <a href="https://calendar.app.google/V1WkGMUFTf4t6jje8" target="_blank" rel="noopener noreferrer" class="nl-footer-link">Book a 15-Min Call &nearr;</a>
+                    <span class="nl-footer-meta">Pawleys Island, SC &middot; Mon&ndash;Fri, 9am&ndash;5pm</span>
                 </div>
             </div>
 
@@ -158,13 +240,13 @@
                 <div class="nl-footer-legal">
                     <a href="/privacy" class="nl-footer-link" style="color: var(--color-text-muted); font-size: var(--fs-xs);">Privacy Policy</a>
                     <a href="/terms" class="nl-footer-link" style="color: var(--color-text-muted); font-size: var(--fs-xs);">Terms of Service</a>
-
+                    <a href="/web-developer-pawleys-island-sc" class="nl-footer-link" style="color: var(--color-text-muted); font-size: var(--fs-xs);">Pawleys Island Web Design</a>
                 </div>
                 <p>&copy; 2026 New Leaf Web. Made in Pawleys Island SC.</p>
             </div>
         </div>
     </footer>
 
-    <script src="scripts/main.bundle.js?v=60" type="module"></script>
+    <script src="/scripts/main.bundle.js?v=117" type="module"></script>
 </body>
 </html>

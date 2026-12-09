@@ -29,8 +29,19 @@ export default async (request, context) => {
     return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   }
 
-  // Rate Limiting (Simple IP-based)
-  const ip = request.headers.get("CF-Connecting-IP") || request.headers.get("x-nf-client-connection-ip") || "unknown";
+  // Enforce allowed Origin on POST
+  if (!allowedOrigins.has(origin)) {
+    return new Response(JSON.stringify({ error: "Forbidden origin" }), { status: 403, headers: corsHeaders });
+  }
+
+  // Enforce payload size limit (16 KB max)
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (contentLength > 16384) {
+    return new Response(JSON.stringify({ error: "Payload too large" }), { status: 413, headers: corsHeaders });
+  }
+
+  // Rate Limiting (Netlify verified client IP)
+  const ip = context?.ip || request.headers.get("x-nf-client-connection-ip") || "unknown";
   const now = Date.now();
   const windowMs = 60 * 1000; // 1 minute window
   const limit = 5; // 5 requests per minute
@@ -74,22 +85,22 @@ export default async (request, context) => {
   }
 
   // --- VALIDATION & SANITIZATION ---
-  const sanitize = (str) => {
+  const sanitize = (str, maxLen = 200) => {
     if (typeof str !== 'string') return '';
-    return str.replace(/</g, "&lt;").replace(/>/g, "&gt;").trim(); // Basic HTML escape
+    return str.replace(/</g, "&lt;").replace(/>/g, "&gt;").trim().slice(0, maxLen);
   };
 
-  const name = sanitize(data.name);
-  const email = sanitize(data.email);
-  const business = sanitize(data.company || data.business);
-  const service = sanitize(data.service);
-  const budget = sanitize(data.budget);
-  const phone = sanitize(data.phone);
-  const message = sanitize(data.message);
-  const sourcePage = sanitize(data.page);
-  const branding = sanitize(data.branding);
-  const timeline = sanitize(data.timeline);
-  const pages = sanitize(data.pages);
+  const name = sanitize(data.name, 100);
+  const email = sanitize(data.email, 100);
+  const business = sanitize(data.company || data.business, 150);
+  const service = sanitize(data.service, 80);
+  const budget = sanitize(data.budget, 80);
+  const phone = sanitize(data.phone, 40);
+  const message = sanitize(data.message, 1900);
+  const sourcePage = sanitize(data.page, 200);
+  const branding = sanitize(data.branding, 150);
+  const timeline = sanitize(data.timeline, 80);
+  const pages = sanitize(data.pages, 150);
 
   // Validate Required Fields
   if (!name || name.length > 100) {
@@ -139,7 +150,7 @@ export default async (request, context) => {
   if (!verify.success) {
     console.error(`[Lead Error] Turnstile Failed for ${ip}:`, verify['error-codes']);
     return new Response(
-      JSON.stringify({ error: "Turnstile Verification Failed", details: verify }),
+      JSON.stringify({ error: "Verification failed. Please refresh and try again." }),
       { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
